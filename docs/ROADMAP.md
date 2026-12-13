@@ -11,7 +11,7 @@
 | 维度 | 实际状态（结论） | 真实依据 |
 |---|---|---|
 | 组件库 | **23 个组件 / 7 分类**，每个组件含 `X.tsx`、`X.module.css`、`X.stories.tsx` 三件套；全部 `forwardRef`、语义 token 驱动、全中文文档、支持明暗主题，由 `src/index.ts` 统一导出组件值与对应 `export type` | `README.md:38-52`、`packages/react/src/index.ts:1-68`、`scripts/verify-components.mjs:25` |
-| 测试 | **28 个测试文件 / 192 个用例全部通过**；Vitest + Testing Library + jsdom，覆盖渲染、交互、可访问性（role / aria / 键盘） | `README.md:74`、`ci.yml` 的 `3/11 运行单元测试（28 文件 / 192 用例）`、实际文件统计 |
+| 测试 | **28 个测试文件 / 199 个用例全部通过**；Vitest + Testing Library + jsdom，覆盖渲染、交互、可访问性（role / aria / 键盘） | `README.md:74`、`ci.yml` 的 `3/11 运行单元测试（28 文件 / 199 用例）`、实际文件统计 |
 | CI | 云端 CI 徽章 **success**；现 `ci.yml` 含 11 个编号校验步骤，触发于 push / PR 到 `main`，`runs-on: ubuntu-latest`、Node `22`、`permissions: contents: read`、`concurrency` 取消同分支旧任务。**编号与步骤数见 ci.yml** | `README.md:3,89-100`、`.github/workflows/ci.yml:1-66` |
 | 中文 MDX | **4 篇**：`01-Introduction`、`02-Tokens`、`03-Accessibility`、`04-Components` | `packages/react/src/docs/`、`CHANGELOG.md:16` |
 | 零依赖审计脚本 | **3 个**，纯 Node.js ESM、仅内置模块、全程只读、不依赖 cwd、退出码 `0` 全通过 / `1` 有失败：`scripts/verify-package.mjs`（**12 项**：声明 / 产物 / 运行时导出 / 类型断链 / 样式子路径）、`scripts/verify-tokens.mjs`（**15 项**：6 组校验，源 / 产物 / 组件三层令牌一致）、`scripts/verify-components.mjs`（**7 项**：三件套 / 结构规范 / 导出 / stories / 测试 / 残留词 / 硬编码颜色） | `scripts/*.mjs`、`package.json:22-24`、`ci.yml` 的 `7/11`、`8/11`、`9/11` 步骤 |
@@ -35,7 +35,7 @@
 | **P0** | 升版与首个发布版本决策 | 从 `0.0.0` 升到用户确认的版本（候选 `0.1.0`），同步 3 个 `package.json` 与 `CHANGELOG.md` 的候选快照 | 版本是发布的前置条件，且三处必须一致 | **是** | 三处 `version` 一致且高于 `0.0.0`；`npm run verify` 退出码 `0`；CI 校验链（见 ci.yml）success |
 | **P0** | Vercel 导入仓库 | 在 Vercel 控制台导入 `life-lovers/Alpha`，Framework 选「Other / 无」，按 `vercel.json` 自动部署 | 配置文件已就绪但导入属控制台人工操作 | **是** | 公开 URL 可访问；Storybook 侧边栏可见 23 个组件；light / dark 切换可用；字体缓存头生效 |
 | **P0** | GitHub Pages 启用 | 在仓库设置中启用 Pages，选定静态站点来源并承载 `storybook-static` | 需仓库设置权限，且决定正式文档站归属 | **是** | Pages URL 可访问；`packages/react/storybook-static/index.html` 存在 |
-| **P1** | 覆盖率统计与阈值（**✅ 已完成**） | 接入 Vitest 覆盖率输出，设定下限并纳入 CI 校验链（见 ci.yml）；2026-12-14 补齐最低分支 | 初期仅有 28 文件 / 171 用例且无可量化覆盖数据，现已输出覆盖率报告并补齐 Button / Select / Breadcrumb 分支 | 否，可全自动 | ✅ 已达成：lines/statements 95.99%、branches 87.39%、functions 94.23%，`Button.tsx` / `Select.tsx` / `Breadcrumb.tsx` 均 100% 全覆盖；28 文件 / 192 用例全通过；CI 校验链（见 ci.yml）绿 |
+| **P1** | 覆盖率统计与阈值（**✅ 已完成**） | 接入 Vitest 覆盖率输出，设定下限并纳入 CI 校验链（见 ci.yml）；2026-12-14 补齐最低分支 | 初期仅有 28 文件 / 171 用例且无可量化覆盖数据，现已输出覆盖率报告并补齐 Button / Select / Breadcrumb / Checkbox 分支 | 否，可全自动 | ✅ 已达成：lines/statements 96.18%、branches 88.43%、functions 94.23%，`Button.tsx` / `Select.tsx` / `Breadcrumb.tsx` / `Checkbox.tsx` 均 100% 全覆盖；28 文件 / 199 用例全通过；CI 校验链（见 ci.yml）绿 |
 | **P1** | SSR 兼容验证 | 补充服务端渲染冒烟用例，排查 `window` / `document` 顶层访问 | 消费方在服务端框架接入时的常见断链点 | 否，可全自动 | 新增用例通过；`5/11 TypeScript 类型检查` 与 CI 校验链（见 ci.yml）绿 |
 | **P1** | 对比度改进 | 核查 light / dark 语义 token 的对比度并补齐不达标项 | 无障碍质量与暗色主题可用性 | 否，可全自动 | `scripts/verify-tokens.mjs` 15 项全通过（含 light / dark 集合严格相等）；组件 CSS 硬编码颜色零命中 |
 | **P1** | Pages 部署自动化 | 在 P0 授权后补齐静态站点部署 workflow，push 到 `main` 自动产出文档站 | 把人工部署转为可回归的自动链路（依赖 P0 完成） | 否（但依赖 P0） | 每次 push 后 Pages 产物含 `index.html`；部署失败可见于 CI 校验链（见 ci.yml） |
@@ -47,7 +47,7 @@
 
 > **矩阵结论**：P0 共 4 项，全部需用户授权、且是 P1 中部署自动化项的前置；P1 共 5 项可全自动推进；P2 共 4 项为中长期排期。
 
-> **本轮进展（2026-12-14 凌晨 · 自动化小步增量）**：P1「覆盖率统计与阈值」在补齐分支测试后进一步落地——第 1 轮 `Button.tsx` 由 84.61% lines / 16.66% branches 提升至 **100% 全维度全覆盖**（新增 7 个用例覆盖图标、`variant` / `size` / `fullWidth` / `className` / `type`、`forwardRef` 与 `rest` 透传）；第 2 轮 `Select.tsx` 由 92.59% lines / 36.36% branches 提升至 **100% 全维度全覆盖**（新增 7 个用例覆盖 `error` / `helperText` 与 aria 关联、`variant` / `size` / `fullWidth` / `iconLeft` / `className`、`disabled`、自定义 `id` 与 `forwardRef`、`rest` 透传与空 `options`）；第 3 轮 `Breadcrumb.tsx` 由 72.05% lines / 46.15% branches 提升至 **100% 全维度全覆盖**（新增 7 个用例覆盖 `maxItems` 折叠与 `maxItems=1`、无 `href` 按钮渲染、链接 / 按钮 `onClick`、ReactNode separator、`className` / `forwardRef` / `rest` 透传）。全库 **28 文件 / 192 用例**，覆盖率 lines/statements **95.99%**、branches **87.39%**、functions **94.23%**。其余 P1 项状态不变，P0 仍待用户统一确认。
+> **本轮进展（2026-12-14 凌晨 · 自动化小步增量）**：P1「覆盖率统计与阈值」在补齐分支测试后进一步落地——第 1 轮 `Button.tsx` 由 84.61% lines / 16.66% branches 提升至 **100% 全维度全覆盖**（新增 7 个用例覆盖图标、`variant` / `size` / `fullWidth` / `className` / `type`、`forwardRef` 与 `rest` 透传）；第 2 轮 `Select.tsx` 由 92.59% lines / 36.36% branches 提升至 **100% 全维度全覆盖**（新增 7 个用例覆盖 `error` / `helperText` 与 aria 关联、`variant` / `size` / `fullWidth` / `iconLeft` / `className`、`disabled`、自定义 `id` 与 `forwardRef`、`rest` 透传与空 `options`）；第 3 轮 `Breadcrumb.tsx` 由 72.05% lines / 46.15% branches 提升至 **100% 全维度全覆盖**（新增 7 个用例覆盖 `maxItems` 折叠与 `maxItems=1`、无 `href` 按钮渲染、链接 / 按钮 `onClick`、ReactNode separator、`className` / `forwardRef` / `rest` 透传）；第 4 轮 `Checkbox.tsx` 由 92.5% lines / 50% branches 提升至 **100% 全维度全覆盖**（新增 7 个用例覆盖 `helperText` 与 `aria-describedby` 关联、`error` 与 `aria-invalid`、`className`、自定义 `id` 与 `useId` 生成、`forwardRef` 与 `rest` 透传、无 `label` 时 `aria-label` 可访问名）。全库 **28 文件 / 199 用例**，覆盖率 lines/statements **96.18%**、branches **88.43%**（分母 346）、functions **94.23%**。其余 P1 项状态不变，P0 仍待用户统一确认。
 
 ---
 
@@ -80,7 +80,7 @@
 | 令牌包入口指向不存在的文件 | `2/11 令牌包入口可消费性检查`（`node --input-type=module -e "await import('@alpha/tokens')"`） | 真实 import 失败即阻断 |
 | 运行时导出缺失 / 多余、声明指向错误、`index.d.ts` 相对引用断链、`./style.css` 子路径缺失、`dist/index.js` 空产物 | `6/11 构建 @alpha/react 组件库（js + d.ts + css）`（`npm run build`）→ `7/11 包可消费性验证（导出 / 声明 / 样式）`（`node scripts/verify-package.mjs`，12 项） | 12 项任一失败即阻断；导出清单以 `src/index.ts` 为权威 |
 | TypeScript 类型错误 | `5/11 TypeScript 类型检查`（`npx tsc --noEmit -p packages/react/tsconfig.json`） | 非零退出即阻断 |
-| 渲染 / 交互 / 可访问性行为回归 | `3/11 运行单元测试（28 文件 / 192 用例）`（`npm run test:run`） | 用例失败即阻断；新增用例须同步步骤名中的统计口径 |
+| 渲染 / 交互 / 可访问性行为回归 | `3/11 运行单元测试（28 文件 / 199 用例）`（`npm run test:run`） | 用例失败即阻断；新增用例须同步步骤名中的统计口径 |
 | 文档站产物缺失、MDX 无法构建 | `11/11 构建 Storybook 文档站（23 组件）`（`npm run build-storybook`）→ `校验产物存在`（`test -f packages/react/storybook-static/index.html && echo "Storybook 产物 OK"`） | 产物文件不存在即阻断 |
 | 依赖与运行时不一致 | `检出代码`（`actions/checkout@v4`）、`安装 Node.js 22（与 lockfile 一致）`（`actions/setup-node@v4`，Node `22`，`cache: npm`）、`严格按 lockfile 安装依赖`（`npm ci`） | lockfile 不匹配 / Node 版本不符即阻断 |
 | 本地一次性复核（推送前） | 根 `npm run verify` = `npm run verify:tokens` + `npm run verify:components` + `node scripts/verify-package.mjs`（`package.json:22-24`） | 三脚本全通过退出码 `0`；CI 校验链以 ci.yml 为准（见 ci.yml） |

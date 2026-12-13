@@ -65,6 +65,14 @@
 | 覆盖率 | 全库 lines/statements **94.76% → 95.99%**、branches **85.11% → 87.39%**（分母 336 → 341）、functions 94.23% 持平；四项阈值（85 / 85 / 85 / 75）不变 |
 | 文档 | 测试规模口径全库同步 **28 文件 / 185 → 192 用例**（README、ROADMAP、PUBLISHING、DEPLOYMENT、vitest 配置注释、2 篇 MDX、`ci.yml` 步骤名）；ROADMAP 覆盖率数字与进展段同步（任务状态仍 ✅ 已完成、未变化）；历史沿革条目保留原值不改 |
 
+### 新增（2026-12-14 · 自动化小步增量第 4 轮）
+
+| 分类 | 内容 |
+|---|---|
+| 测试 | 补齐 `Checkbox` 分支用例 7 个：`helperText` 与 `aria-describedby` 关联、`error` 与 `aria-invalid`、`className` 透传、自定义 `id` 与 `useId` 生成、`forwardRef` 与 `rest` 透传、`aria-describedby` 兜底、无 `label` 时 `aria-label` 可访问名；`Checkbox.tsx` 由 92.5% lines / 50% branches 提升至 **100% 全覆盖** |
+| 覆盖率 | 全库 lines/statements **95.99% → 96.18%**、branches **87.39% → 88.43%**（分母 341 → 346）、functions 94.23% 持平；四项阈值（85 / 85 / 85 / 75）不变 |
+| 文档 | 测试规模口径全库同步 **28 文件 / 192 → 199 用例**（README、ROADMAP、PUBLISHING、DEPLOYMENT、vitest 配置注释、2 篇 MDX、`ci.yml` 步骤名）；ROADMAP 覆盖率数字与进展段同步（任务状态仍 ✅ 已完成、未变化）；历史沿革条目保留原值不改 |
+
 > 以上仅为 `[Unreleased]` 段的细化条目，下方 `[0.1.0]` 候选快照及其演进阶段、修复记录等历史沿革内容保持不变。
 
 ## [0.1.0] - 2026-12-13（未发布 / Unreleased）
