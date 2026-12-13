@@ -1,0 +1,62 @@
+/*
+ * Badge — Alpha (Design System)
+ *
+ * Etiqueta curta de status. 6 variants semânticas que consomem pares
+ * container-status-*-tint (fundo) + text-* (foreground), garantindo
+ * contraste correto nos temas light e dark.
+ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 2px 10px;
+  border-radius: var(--border-radius-pill);
+  font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system,
+    sans-serif;
+  font-size: var(--typography-font-size-xs);
+  line-height: var(--typography-line-height-16);
+  font-weight: var(--typography-font-weight-medium);
+  white-space: nowrap;
+}
+
+.marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--border-radius-pill);
+  background-color: currentColor;
+}
+
+.variant-neutral {
+  background-color: var(--container-neutral-base-default);
+  color: var(--text-default);
+}
+.variant-primary {
+  background-color: var(--container-primary-tint);
+  color: var(--text-primary);
+}
+.variant-success {
+  background-color: var(--container-status-success-tint);
+  color: var(--text-success);
+}
+.variant-warning {
+  background-color: var(--container-status-warning-tint);
+  color: var(--text-warning);
+}
+.variant-critical {
+  background-color: var(--container-status-critical-tint);
+  color: var(--text-critical);
+}
+.variant-info {
+  background-color: var(--container-status-info-tint);
+  color: var(--text-info);
+}
