@@ -1,0 +1,232 @@
+/*
+ * Button — Alpha (Banco do Brasil)
+ *
+ * Implementação fiel ao componente do Figma `Alpha - v4.0 > Button`
+ * (https://www.figma.com/design/jyEj9J8wAJyY5OAJAjMFPy/Alpha---v4.0?node-id=12-421).
+ *
+ * Matriz: 6 Hierarchies × 3 Sizes. Os Status (hover, pressed, focus, disabled)
+ * são entregues via pseudo-classes em vez de variantes separadas.
+ *
+ * Observações sobre tokens:
+ *   - `border-radius-pill` (999px) e o stack Titulos vêm direto dos tokens.
+ *   - O hover de Secondary/Tertiary usa `--container-primary-tint`
+ *     (brand-blue.100) porque os tokens `--button-secondary-*` no
+ *     `design-tokens.json` ainda apontam pra brand-yellow (filled secondary,
+ *     padrão antigo) e não pra outline azul. Quando o JSON for ressincronizado
+ *     com o Figma atual, dá pra trocar pelo `--button-secondary-hover`.
+ *   - Paddings hardcoded em px porque a escala `--spacing-*` deste repo
+ *     está deslocada em um step em relação à do Figma (2xs=4 aqui, 8 lá).
+ */
+
+.button {
+  /* Reset */
+  border: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--typography-font-family-titulos), 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: var(--typography-font-weight-medium);
+  letter-spacing: var(--typography-letter-spacing-tight);
+
+  /* Layout */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  /* Forma */
+  border-radius: var(--border-radius-pill);
+  overflow: hidden;
+
+  /* Transição visual entre estados (sem mexer em props de layout). */
+  transition: background-color 120ms ease, color 120ms ease,
+    border-color 120ms ease, box-shadow 120ms ease;
+  outline: none;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* Foco visível ("On focus" do Figma): anel interno neutro (2px) + anel
+   externo accent/ciano (4px). Igual para todas as 6 hierarquias.
+   Os tokens trocam de valor automaticamente no tema dark. */
+.button:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--container-neutral-base-default),
+    0 0 0 4px var(--border-accent);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+/* ============ Sizes (Figma: Small/Default/Large) ============ */
+
+.size-sm {
+  min-height: 32px;
+  max-height: 32px;
+  min-width: 40px;
+  padding: 8px 12px;
+  font-size: var(--typography-font-size-xs);     /* 12px */
+  line-height: var(--typography-line-height-16); /* 16px */
+}
+.size-sm.iconOnly {
+  min-width: 32px;
+  max-width: 32px;
+  padding: 0;
+}
+.size-sm .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.size-md {
+  min-height: 40px;
+  max-height: 40px;
+  min-width: 40px;
+  padding: 12px 16px;
+  font-size: var(--typography-font-size-sm);     /* 14px */
+  line-height: var(--typography-line-height-16); /* 16px */
+}
+.size-md.iconOnly {
+  min-width: 40px;
+  max-width: 40px;
+  padding: 0;
+}
+.size-md .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.size-lg {
+  min-height: 56px;
+  max-height: 56px;
+  min-width: 56px;
+  padding: 16px;
+  font-size: var(--typography-font-size-base);   /* 16px */
+  line-height: var(--typography-line-height-24); /* 24px */
+}
+.size-lg.iconOnly {
+  min-width: 56px;
+  max-width: 56px;
+  padding: 0;
+}
+.size-lg .icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* ============ Hierarchies ============ */
+
+/* --- Primary: fundo azul, texto branco --- */
+.variant-primary {
+  background-color: var(--button-primary-default);
+  color: var(--text-inverted-default);
+}
+.variant-primary:hover:not(:disabled) {
+  background-color: var(--button-primary-hover);
+}
+.variant-primary:active:not(:disabled) {
+  background-color: var(--button-primary-pressed);
+}
+.variant-primary:disabled {
+  background-color: var(--button-primary-disabled);
+  color: var(--text-disabled);
+}
+
+/* --- Secondary: borda azul, fundo transparente, texto azul --- */
+.variant-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-primary);
+}
+.variant-secondary:hover:not(:disabled) {
+  background-color: var(--container-primary-tint);
+}
+.variant-secondary:active:not(:disabled) {
+  background-color: var(--container-primary-soft);
+}
+.variant-secondary:disabled {
+  color: var(--text-disabled);
+  box-shadow: inset 0 0 0 1px var(--border-disabled);
+}
+
+/* --- Tertiary: só texto azul, sem borda --- */
+.variant-tertiary {
+  background-color: transparent;
+  color: var(--text-primary);
+}
+.variant-tertiary:hover:not(:disabled) {
+  background-color: var(--container-primary-tint);
+}
+.variant-tertiary:active:not(:disabled) {
+  background-color: var(--container-primary-soft);
+}
+.variant-tertiary:disabled {
+  color: var(--text-disabled);
+}
+
+/* --- Critical Primary: fundo vermelho, texto branco --- */
+.variant-critical-primary {
+  background-color: var(--button-critical-default);
+  color: var(--text-inverted-default);
+}
+.variant-critical-primary:hover:not(:disabled) {
+  background-color: var(--button-critical-hover);
+}
+.variant-critical-primary:active:not(:disabled) {
+  background-color: var(--button-critical-pressed);
+}
+.variant-critical-primary:disabled {
+  background-color: var(--button-critical-disabled);
+  color: var(--text-disabled);
+}
+
+/* --- Critical Secondary: borda vermelha, fundo transparente, texto vermelho --- */
+.variant-critical-secondary {
+  background-color: transparent;
+  color: var(--text-critical);
+  box-shadow: inset 0 0 0 1px var(--border-critical);
+}
+.variant-critical-secondary:hover:not(:disabled) {
+  background-color: var(--container-status-critical-tint);
+}
+.variant-critical-secondary:active:not(:disabled) {
+  background-color: var(--button-critical-secondary-default);
+}
+.variant-critical-secondary:disabled {
+  color: var(--text-disabled);
+  box-shadow: inset 0 0 0 1px var(--border-disabled);
+}
+
+/* --- Critical Tertiary: só texto vermelho --- */
+.variant-critical-tertiary {
+  background-color: transparent;
+  color: var(--text-critical);
+}
+.variant-critical-tertiary:hover:not(:disabled) {
+  background-color: var(--container-status-critical-tint);
+}
+.variant-critical-tertiary:active:not(:disabled) {
+  background-color: var(--button-critical-secondary-default);
+}
+.variant-critical-tertiary:disabled {
+  color: var(--text-disabled);
+}
