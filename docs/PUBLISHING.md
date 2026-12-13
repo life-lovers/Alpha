@@ -72,7 +72,7 @@
 |---|---|---|---|
 | 1 | 依赖按 lockfile 安装 | `npm ci` | 成功；根 `engines.node >= 20`，CI 用 Node `22` |
 | 2 | 编译设计令牌 | `npm run tokens` | `design-tokens/dist/` 产物就绪 |
-| 3 | 单元测试 | `npm run test:run` | 28 文件 / 199 用例全部通过 |
+| 3 | 单元测试 | `npm run test:run` | 28 文件 / 206 用例全部通过 |
 | 4 | TypeScript 类型检查 | `npx tsc --noEmit -p packages/react/tsconfig.json` | 无错误（等价包内 `lint`: `tsc --noEmit`） |
 | 5 | 构建 React 库 | `npm run build` | 生成 `dist/index.js`、`dist/index.d.ts`、`dist/style.css` |
 | 6 | 产物校验 | `node scripts/verify-package.mjs` | 退出码 `0`，`✅ 包可消费性验证通过` |
@@ -170,7 +170,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 | 前置 | `actions/checkout@v4`；`actions/setup-node@v4`（Node `22`，`cache: npm`）；`permissions: contents: read`；`concurrency` 取消同分支旧任务 | `runs-on: ubuntu-latest`，触发于 push/PR 到 `main` |
 | 依赖 | `npm ci` | 严格按 lockfile 安装 |
 | 令牌 | `npm run tokens` | 编译设计令牌 |
-| 测试 | `npm run test:run` | 运行单元测试（28 文件 / 199 用例） |
+| 测试 | `npm run test:run` | 运行单元测试（28 文件 / 206 用例） |
 | 类型 | `npx tsc --noEmit -p packages/react/tsconfig.json` | TypeScript 类型检查 |
 | 构建 | `npm run build` | 构建 `@alpha/react` 组件库（js + d.ts + css） |
 | 验包 | `node scripts/verify-package.mjs` | 包可消费性验证（导出 / 声明 / 样式） |

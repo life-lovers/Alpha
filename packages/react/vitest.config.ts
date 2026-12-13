@@ -53,7 +53,7 @@ export default defineConfig({
         'node_modules/**'
       ],
       // 阈值依据首次实测：lines/statements 93.98%、functions 94.23%、branches 81.15%
-      // （28 测试文件 / 199 用例覆盖 23 个组件）。取低于实测约 6~9 个百分点的护栏值，
+      // （28 测试文件 / 206 用例覆盖 23 个组件）。取低于实测约 6~9 个百分点的护栏值，
       // 既能拦截覆盖率回归，又给后续小幅重构留缓冲。
       thresholds: {
         lines: 85,
