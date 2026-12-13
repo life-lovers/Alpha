@@ -1,5 +1,5 @@
-/* Aplica os tokens semânticos no body do Storybook para que o tema
-   light/dark afete o fundo, não só os componentes. */
+/* 将语义 token 应用到 Storybook 的 body，让 light/dark 主题
+   不只影响组件，也影响背景。 */
 html,
 body,
 #storybook-root {

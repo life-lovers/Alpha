@@ -1,25 +1,24 @@
 /*
  * Button — Alpha (Banco do Brasil)
  *
- * Implementação fiel ao componente do Figma `Alpha - v4.0 > Button`
+ * 忠实还原 Figma 中的 `Alpha - v4.0 > Button` 组件
  * (https://www.figma.com/design/jyEj9J8wAJyY5OAJAjMFPy/Alpha---v4.0?node-id=12-421).
  *
- * Matriz: 6 Hierarchies × 3 Sizes. Os Status (hover, pressed, focus, disabled)
- * são entregues via pseudo-classes em vez de variantes separadas.
+ * 矩阵：6 种层级 × 3 种尺寸。状态（hover、pressed、focus、disabled）
+ * 通过伪类实现，而非拆成独立变体。
  *
- * Observações sobre tokens:
- *   - `border-radius-pill` (999px) e o stack Titulos vêm direto dos tokens.
- *   - O hover de Secondary/Tertiary usa `--container-primary-tint`
- *     (brand-blue.100) porque os tokens `--button-secondary-*` no
- *     `design-tokens.json` ainda apontam pra brand-yellow (filled secondary,
- *     padrão antigo) e não pra outline azul. Quando o JSON for ressincronizado
- *     com o Figma atual, dá pra trocar pelo `--button-secondary-hover`.
- *   - Paddings hardcoded em px porque a escala `--spacing-*` deste repo
- *     está deslocada em um step em relação à do Figma (2xs=4 aqui, 8 lá).
+ * 关于 token 的说明：
+ *   - `border-radius-pill`（999px）和 Titulos 字体栈直接来自 token。
+ *   - Secondary/Tertiary 的 hover 使用 `--container-primary-tint`
+ *     （brand-blue.100），因为 `design-tokens.json` 里的 `--button-secondary-*`
+ *     仍指向 brand-yellow（旧的填充式 secondary），而非蓝色描边。等 JSON 与
+ *     最新 Figma 重新同步后，可改用 `--button-secondary-hover`。
+ *   - padding 用 px 硬编码，因为本仓库的 `--spacing-*` 刻度比 Figma
+ *     整体偏移了一档（这里 2xs=4，Figma 是 8）。
  */
 
 .button {
-  /* Reset */
+  /* 重置 */
   border: 0;
   margin: 0;
   background: transparent;
@@ -29,17 +28,17 @@
   font-weight: var(--typography-font-weight-medium);
   letter-spacing: var(--typography-letter-spacing-tight);
 
-  /* Layout */
+  /* 布局 */
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
 
-  /* Forma */
+  /* 形状 */
   border-radius: var(--border-radius-pill);
   overflow: hidden;
 
-  /* Transição visual entre estados (sem mexer em props de layout). */
+  /* 状态间的视觉过渡（不影响布局属性）。 */
   transition: background-color 120ms ease, color 120ms ease,
     border-color 120ms ease, box-shadow 120ms ease;
   outline: none;
@@ -64,9 +63,8 @@
   width: 100%;
 }
 
-/* Foco visível ("On focus" do Figma): anel interno neutro (2px) + anel
-   externo accent/ciano (4px). Igual para todas as 6 hierarquias.
-   Os tokens trocam de valor automaticamente no tema dark. */
+/* 可见焦点（Figma 的 "On focus"）：内层中性环（2px）+ 外层强调/青色环（4px）。
+   6 种层级通用。token 在 dark 主题下会自动切换取值。 */
 .button:focus-visible {
   box-shadow:
     0 0 0 2px var(--container-neutral-base-default),
@@ -77,7 +75,7 @@
   cursor: not-allowed;
 }
 
-/* ============ Sizes (Figma: Small/Default/Large) ============ */
+/* ============ 尺寸（Figma: Small/Default/Large） ============ */
 
 .size-sm {
   min-height: 32px;
@@ -133,9 +131,9 @@
   height: 24px;
 }
 
-/* ============ Hierarchies ============ */
+/* ============ 层级 ============ */
 
-/* --- Primary: fundo azul, texto branco --- */
+/* --- Primary：蓝色背景，白色文字 --- */
 .variant-primary {
   background-color: var(--button-primary-default);
   color: var(--text-inverted-default);
@@ -151,7 +149,7 @@
   color: var(--text-disabled);
 }
 
-/* --- Secondary: borda azul, fundo transparente, texto azul --- */
+/* --- Secondary：蓝色边框，透明背景，蓝色文字 --- */
 .variant-secondary {
   background-color: transparent;
   color: var(--text-primary);
@@ -168,7 +166,7 @@
   box-shadow: inset 0 0 0 1px var(--border-disabled);
 }
 
-/* --- Tertiary: só texto azul, sem borda --- */
+/* --- Tertiary：仅蓝色文字，无边框 --- */
 .variant-tertiary {
   background-color: transparent;
   color: var(--text-primary);
@@ -183,7 +181,7 @@
   color: var(--text-disabled);
 }
 
-/* --- Critical Primary: fundo vermelho, texto branco --- */
+/* --- Critical Primary：红色背景，白色文字 --- */
 .variant-critical-primary {
   background-color: var(--button-critical-default);
   color: var(--text-inverted-default);
@@ -199,7 +197,7 @@
   color: var(--text-disabled);
 }
 
-/* --- Critical Secondary: borda vermelha, fundo transparente, texto vermelho --- */
+/* --- Critical Secondary：红色边框，透明背景，红色文字 --- */
 .variant-critical-secondary {
   background-color: transparent;
   color: var(--text-critical);
@@ -216,7 +214,7 @@
   box-shadow: inset 0 0 0 1px var(--border-disabled);
 }
 
-/* --- Critical Tertiary: só texto vermelho --- */
+/* --- Critical Tertiary：仅红色文字 --- */
 .variant-critical-tertiary {
   background-color: transparent;
   color: var(--text-critical);

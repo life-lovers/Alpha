@@ -9,12 +9,12 @@ const SearchIcon = (
 );
 
 const meta: Meta<typeof Input> = {
-  title: 'Componentes/Input',
+  title: '组件/Input',
   component: Input,
   tags: ['autodocs'],
   args: {
-    label: 'E-mail',
-    placeholder: 'nome@exemplo.com',
+    label: '邮箱',
+    placeholder: 'name@example.com',
     variant: 'default',
     size: 'md',
     disabled: false,
@@ -30,9 +30,9 @@ const meta: Meta<typeof Input> = {
     docs: {
       description: {
         component:
-          'Campo de texto com `label`, `helperText`, estado de erro e ícones. ' +
-          'Apenas tokens semânticos — use o toolbar pra alternar light/dark. ' +
-          'Acessibilidade: `label` associado via `htmlFor`, `aria-invalid` e `aria-describedby` automáticos.'
+          '带 `label`、`helperText`、错误状态和图标的文本输入框。' +
+          '仅使用语义 token —— 用工具栏切换 light/dark 主题。' +
+          '无障碍：`label` 通过 `htmlFor` 关联，`aria-invalid` 与 `aria-describedby` 自动设置。'
       }
     }
   }
@@ -44,17 +44,17 @@ type Story = StoryObj<typeof Input>;
 export const Default: Story = {};
 export const Filled: Story = { args: { variant: 'filled' } };
 export const WithHelperText: Story = {
-  args: { helperText: 'Usaremos seu e-mail apenas para contato.' }
+  args: { helperText: '你的邮箱仅用于联系，不会公开。' }
 };
 export const WithError: Story = {
-  args: { error: true, helperText: 'Informe um e-mail válido.', defaultValue: 'email-invalido' }
+  args: { error: true, helperText: '请输入有效的邮箱地址。', defaultValue: 'invalid-email' }
 };
-export const Disabled: Story = { args: { disabled: true, defaultValue: 'nao@editavel.com' } };
+export const Disabled: Story = { args: { disabled: true, defaultValue: 'locked@example.com' } };
 export const WithIcon: Story = {
-  args: { label: 'Buscar', placeholder: 'Pesquisar...', iconLeft: SearchIcon }
+  args: { label: '搜索', placeholder: '请输入关键词...', iconLeft: SearchIcon }
 };
 export const FullWidth: Story = {
-  args: { fullWidth: true, placeholder: 'Largura total' },
+  args: { fullWidth: true, placeholder: '撑满宽度' },
   parameters: { layout: 'padded' }
 };
 
@@ -65,7 +65,7 @@ export const TodasAsVariantes: Story = {
     layout: 'padded',
     docs: {
       description: {
-        story: 'Matriz de **2 variants × 3 tamanhos**, mais os estados error/disabled. Alterne o tema no toolbar.'
+        story: '**2 种变体 × 3 种尺寸**的矩阵，外加 error/disabled 状态。可在工具栏切换主题。'
       }
     }
   },
@@ -75,11 +75,11 @@ export const TodasAsVariantes: Story = {
         <div key={variant} style={{ display: 'grid', gap: 12 }}>
           <strong style={{ fontSize: 14, textTransform: 'capitalize' }}>{variant}</strong>
           {sizes.map((size) => (
-            <Input key={size} variant={variant} size={size} label={`Tamanho ${size}`} placeholder={`Input ${size}`} />
+            <Input key={size} variant={variant} size={size} label={`尺寸 ${size}`} placeholder={`输入框 ${size}`} />
           ))}
-          <Input variant={variant} label="Com erro" error helperText="Campo obrigatório" />
-          <Input variant={variant} label="Desabilitado" disabled defaultValue="Não editável" />
-          <Input variant={variant} label="Buscar" iconLeft={SearchIcon} placeholder="Pesquisar..." />
+          <Input variant={variant} label="错误状态" error helperText="此项为必填" />
+          <Input variant={variant} label="禁用状态" disabled defaultValue="不可编辑" />
+          <Input variant={variant} label="搜索" iconLeft={SearchIcon} placeholder="请输入关键词..." />
         </div>
       ))}
     </div>

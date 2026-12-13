@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from './Button';
 
-// Ícone genérico via SVG inline — só pra demonstrar iconLeft/iconRight/iconOnly.
-// Em produção, usar uma lib de ícones (ex.: lucide-react) ou ícones do projeto.
+// 用内联 SVG 做的通用图标 —— 仅用于演示 iconLeft/iconRight/iconOnly。
+// 生产环境请使用图标库（如 lucide-react）或项目自带图标。
 const ArrowRightIcon = (
   <svg viewBox="0 0 24 24" fill="none" width="100%" height="100%" aria-hidden="true">
     <path
@@ -27,11 +27,11 @@ const PlusIcon = (
 );
 
 const meta: Meta<typeof Button> = {
-  title: 'Componentes/Button',
+  title: '组件/Button',
   component: Button,
   tags: ['autodocs'],
   args: {
-    children: 'Continuar',
+    children: '继续',
     variant: 'primary',
     size: 'md',
     disabled: false,
@@ -56,9 +56,9 @@ const meta: Meta<typeof Button> = {
     docs: {
       description: {
         component:
-          'Implementação fiel ao componente `Button` do Alpha v4.0 no Figma. ' +
-          'Pill shape, fonte `BancoDoBrasil Titulos` (fallback Inter), 6 hierarquias × 3 tamanhos. ' +
-          'Use o toolbar pra alternar o tema light/dark — todas as cores respeitam `data-theme`.'
+          '忠实还原 Figma 中 Alpha v4.0 的 `Button` 组件。' +
+          '胶囊形状，字体 `BancoDoBrasil Titulos`（回退 Inter），6 种层级 × 3 种尺寸。' +
+          '用上方工具栏切换 light/dark 主题 —— 所有颜色都遵循 `data-theme`。'
       }
     }
   }
@@ -67,41 +67,41 @@ const meta: Meta<typeof Button> = {
 export default meta;
 type Story = StoryObj<typeof Button>;
 
-/* ---------------- Variantes individuais ---------------- */
+/* ---------------- 单个变体 ---------------- */
 
 export const Primary: Story = { args: { variant: 'primary' } };
 export const Secondary: Story = { args: { variant: 'secondary' } };
 export const Tertiary: Story = { args: { variant: 'tertiary' } };
 export const CriticalPrimary: Story = {
-  args: { variant: 'critical-primary', children: 'Excluir conta' }
+  args: { variant: 'critical-primary', children: '删除账户' }
 };
 export const CriticalSecondary: Story = {
-  args: { variant: 'critical-secondary', children: 'Excluir conta' }
+  args: { variant: 'critical-secondary', children: '删除账户' }
 };
 export const CriticalTertiary: Story = {
-  args: { variant: 'critical-tertiary', children: 'Excluir conta' }
+  args: { variant: 'critical-tertiary', children: '删除账户' }
 };
 
-/* ---------------- Estados / tamanhos ---------------- */
+/* ---------------- 状态 / 尺寸 ---------------- */
 
-export const Disabled: Story = { args: { disabled: true, children: 'Indisponível' } };
+export const Disabled: Story = { args: { disabled: true, children: '不可用' } };
 
 export const FullWidth: Story = {
-  args: { fullWidth: true, children: 'Largura total' },
+  args: { fullWidth: true, children: '撑满宽度' },
   parameters: { layout: 'padded' }
 };
 
 export const WithIconLeft: Story = {
-  args: { iconLeft: PlusIcon, children: 'Adicionar' }
+  args: { iconLeft: PlusIcon, children: '添加' }
 };
 export const WithIconRight: Story = {
-  args: { iconRight: ArrowRightIcon, children: 'Avançar' }
+  args: { iconRight: ArrowRightIcon, children: '下一步' }
 };
 export const IconOnly: Story = {
-  args: { iconLeft: PlusIcon, children: undefined, 'aria-label': 'Adicionar' }
+  args: { iconLeft: PlusIcon, children: undefined, 'aria-label': '添加' }
 };
 
-/* ---------------- Matriz completa ---------------- */
+/* ---------------- 完整矩阵 ---------------- */
 
 const variants = [
   'primary',
@@ -119,8 +119,8 @@ export const TodasAsVariantes: Story = {
     docs: {
       description: {
         story:
-          'Matriz de **todas as 6 hierarquias × 3 tamanhos**, mais o estado disabled. ' +
-          'Alterne o tema no toolbar pra ver light × dark.'
+          '**全部 6 种层级 × 3 种尺寸**的矩阵，外加 disabled 状态。' +
+          '在工具栏切换主题查看 light × dark 效果。'
       }
     }
   },
@@ -139,11 +139,11 @@ export const TodasAsVariantes: Story = {
           >
             {sizes.map((size) => (
               <Button key={size} variant={variant} size={size}>
-                Continuar
+                继续
               </Button>
             ))}
             <Button variant={variant} size="md" iconLeft={PlusIcon}>
-              Com ícone
+              带图标
             </Button>
             <Button variant={variant} size="md" iconLeft={PlusIcon} aria-label="Add" />
             <Button variant={variant} size="md" disabled>

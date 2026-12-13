@@ -1,55 +1,55 @@
 # Alpha — Design Tokens
 
-Design tokens do Design System **Alpha** (Banco do Brasil), exportados direto do Figma em formato estruturado.
-Fonte única de verdade para **React** e **Angular**.
+**Alpha** 设计系统（Banco do Brasil）的设计令牌，直接从 Figma 导出为结构化格式。
+是 **React** 与 **Angular** 的唯一数据源（single source of truth）。
 
-## 📁 Arquivos
+## 📁 文件
 
-| Arquivo | Formato | Quando usar |
+| 文件 | 格式 | 何时使用 |
 |---|---|---|
-| `design-tokens.json` | **W3C DTCG** (com refs `{token.path}`) | Input para **Style Dictionary** (recomendado) |
-| `tokens-flat.json`   | JSON plano (valores já resolvidos) | Consumo direto via `import tokens from './tokens-flat.json'` |
+| `design-tokens.json` | **W3C DTCG**（含 `{token.path}` 引用） | **Style Dictionary** 的输入（推荐） |
+| `tokens-flat.json`   | 扁平 JSON（值已解析） | 直接通过 `import tokens from './tokens-flat.json'` 消费 |
 
-> 🎯 **Recomendação:** use `design-tokens.json` com Style Dictionary. Isso permite que **ambos os times** (React/Angular) gerem os formatos nativos deles (CSS vars, SCSS, TS, Tailwind config) a partir do mesmo arquivo fonte.
+> 🎯 **建议：** 用 `design-tokens.json` 配合 Style Dictionary。这样**两个团队**（React/Angular）都能从同一份源文件生成各自需要的原生格式（CSS vars、SCSS、TS、Tailwind config）。
 
 ---
 
-## 🗂 Estrutura dos tokens
+## 🗂 Token 结构
 
 ```
-color            → paletas primitivas (neutral, blue, red, purple, amber, cyan, green, brand-blue, brand-yellow)
-                   [escalas 50–950] — NÃO usar em componentes
-semantic.light   → tokens semânticos light (text, icon, border, background, container, button, link, menu)
-semantic.dark   → tokens semânticos dark (mesma API do light)
-typography       → font-family, font-weight, font-size, line-height, letter-spacing, typescale (composites)
-spacing          → escala none/2xs..7xl (base 8px)
+color            → 原始色板（neutral, blue, red, purple, amber, cyan, green, brand-blue, brand-yellow）
+                   [50–950 色阶] — 切勿在组件中直接使用
+semantic.light   → light 语义 token（text, icon, border, background, container, button, link, menu）
+semantic.dark   → dark 语义 token（与 light 相同的 API）
+typography       → font-family, font-weight, font-size, line-height, letter-spacing, typescale（复合值）
+spacing          → none/2xs..7xl 色阶（基准 8px）
 border-radius    → none/xs..2xl/pill
 border-width     → none/thin/medium/thick
-size             → tamanhos fixos (ícones, avatares)
+size             → 固定尺寸（图标、头像）
 ```
 
-### ⚠️ Regra de ouro
-**Componentes SEMPRE consomem tokens semânticos, nunca cores primitivas.**
+### ⚠️ 黄金法则
+**组件始终消费语义 token，绝不使用原始色值。**
 
 ```tsx
-// ❌ Errado
+// ❌ 错误
 <Button style={{ background: tokens.color.brandBlue[600] }} />
 
-// ✅ Certo
+// ✅ 正确
 <Button style={{ background: tokens.semantic.light.button.primary.default }} />
 ```
 
 ---
 
-## ⚛️ React — Como consumir
+## ⚛️ React — 如何消费
 
-### Opção A: Style Dictionary (recomendado)
+### 方案 A：Style Dictionary（推荐）
 
 ```bash
 npm i -D style-dictionary
 ```
 
-`style-dictionary.config.js`:
+`style-dictionary.config.js`：
 ```js
 export default {
   source: ['design-tokens.json'],
@@ -71,7 +71,7 @@ export default {
 };
 ```
 
-Uso:
+使用：
 ```tsx
 import { SemanticLightTextDefault, SpacingSm } from '@/tokens/tokens';
 
@@ -80,13 +80,13 @@ export const Card = () => (
 );
 ```
 
-Ou via CSS vars (tema dinâmico):
+或通过 CSS vars（动态主题）：
 ```tsx
-// styles/tokens.css já importado no _app.tsx/main.tsx
+// styles/tokens.css 已在 _app.tsx/main.tsx 中导入
 <div style={{ color: 'var(--semantic-light-text-default)' }} />
 ```
 
-### Opção B: Consumo direto (sem build step)
+### 方案 B：直接消费（无需构建步骤）
 
 ```tsx
 import tokens from '@/design-tokens/tokens-flat.json';
@@ -100,7 +100,7 @@ export const Card = () => (
 );
 ```
 
-### Integração com Tailwind
+### 与 Tailwind 集成
 
 ```js
 // tailwind.config.js
@@ -118,7 +118,7 @@ export default {
 };
 ```
 
-### Integração com styled-components / emotion
+### 与 styled-components / emotion 集成
 
 ```ts
 // src/theme.ts
@@ -138,11 +138,11 @@ export type Theme = typeof lightTheme;
 
 ---
 
-## 🅰️ Angular — Como consumir
+## 🅰️ Angular — 如何消费
 
-### Opção A: Style Dictionary (recomendado)
+### 方案 A：Style Dictionary（推荐）
 
-`style-dictionary.config.js`:
+`style-dictionary.config.js`：
 ```js
 export default {
   source: ['design-tokens.json'],
@@ -164,13 +164,13 @@ export default {
 };
 ```
 
-Em `styles.scss`:
+在 `styles.scss` 中：
 ```scss
-@import 'styles/tokens';   // variáveis SCSS ($color-neutral-50, …)
-@import 'styles/tokens.css'; // CSS vars para theming dinâmico
+@import 'styles/tokens';   // SCSS 变量（$color-neutral-50, …）
+@import 'styles/tokens.css'; // 用于动态主题的 CSS vars
 ```
 
-Uso:
+使用：
 ```scss
 // meu-componente.component.scss
 .card {
@@ -181,7 +181,7 @@ Uso:
 }
 ```
 
-### Opção B: TypeScript service
+### 方案 B：TypeScript service
 
 ```ts
 // tokens.service.ts
@@ -203,84 +203,84 @@ constructor(public t: TokensService) {}
 
 ---
 
-## 🌓 Theming (Light / Dark)
+## 🌓 主题（Light / Dark）
 
-Exporte as CSS vars apontando para o tema ativo:
+导出指向当前主题的 CSS vars：
 
 ```css
 :root,
 [data-theme="light"] {
   --text-default: #09090b;
   --background-default: #ffffff;
-  /* ... do semantic.light */
+  /* ... 来自 semantic.light */
 }
 
 [data-theme="dark"] {
   --text-default: #fafafa;
   --background-default: #09090b;
-  /* ... do semantic.dark */
+  /* ... 来自 semantic.dark */
 }
 ```
 
-No componente:
+在组件中：
 ```css
 .card { color: var(--text-default); background: var(--background-default); }
 ```
 
-Troca de tema (qualquer framework):
+切换主题（任意框架）：
 ```ts
 document.documentElement.setAttribute('data-theme', 'dark');
 ```
 
 ---
 
-## 🔤 Tipografia — Fontes do Banco do Brasil
+## 🔤 排版 — Banco do Brasil 字体
 
-O DS usa **duas famílias proprietárias**:
+本设计系统使用**两套专有字体族**：
 
-| Família | Uso | Fallback sugerido |
+| 字体族 | 用途 | 建议 fallback |
 |---|---|---|
-| `BancoDoBrasil Titulos` | Display, Title | `Georgia, serif` |
-| `BancoDoBrasil Textos`  | Label, Paragraph, Caption | `system-ui, -apple-system, sans-serif` |
+| `BancoDoBrasil Titulos` | 展示、标题 | `Georgia, serif` |
+| `BancoDoBrasil Textos`  | 标签、段落、说明文字 | `system-ui, -apple-system, sans-serif` |
 
-Certifique-se de hospedar as fontes (`.woff2`) no projeto e declarar:
+请务必在项目中托管字体文件（`.woff2`）并声明：
 ```css
 @font-face {
   font-family: 'BancoDoBrasil Textos';
   src: url('/fonts/bb-textos.woff2') format('woff2');
   font-weight: 400; font-style: normal; font-display: swap;
 }
-/* Repetir para 500, 700 e para BancoDoBrasil Titulos */
+/* 对 500、700 以及 BancoDoBrasil Titulos 重复上述声明 */
 ```
 
 ---
 
-## 🔁 Atualizando os tokens
+## 🔁 更新 Token
 
-Sempre que o Figma for atualizado:
-1. Rode novamente a extração (comando `/design-system` neste projeto)
-2. Substitua `design-tokens.json` e `tokens-flat.json`
-3. Rode `npx style-dictionary build` (se estiver usando Style Dictionary)
-4. Commit + PR — pipelines de CI recompilam os temas automaticamente
+每当 Figma 更新时：
+1. 重新运行提取（本项目中使用 `/design-system` 命令）
+2. 替换 `design-tokens.json` 与 `tokens-flat.json`
+3. 运行 `npx style-dictionary build`（如果使用 Style Dictionary）
+4. 提交 + PR — CI 流水线会自动重新编译主题
 
 ---
 
-## 📊 Resumo dos tokens exportados
+## 📊 导出 Token 汇总
 
-| Categoria | Quantidade |
+| 类别 | 数量 |
 |---|---|
-| Paletas primitivas | 10 (neutral, brand-blue, brand-yellow, blue, cyan, green, amber, red, purple, raw) |
-| Tons por paleta | 11 (50–950) |
-| Tokens semânticos (light + dark) | ~180 |
-| Estados semânticos (container/button/menu) | default/hover/pressed/disabled/selected/soft/tint |
-| Escala typescale | 16 composites (display, title, label, paragraph, caption) |
-| Escala spacing | 13 valores |
-| Escala border-radius | 8 valores |
+| 原始色板 | 10（neutral, brand-blue, brand-yellow, blue, cyan, green, amber, red, purple, raw） |
+| 每色板色阶 | 11（50–950） |
+| 语义 token（light + dark） | ~180 |
+| 语义状态（container/button/menu） | default/hover/pressed/disabled/selected/soft/tint |
+| typescale 色阶 | 16 个复合值（display, title, label, paragraph, caption） |
+| spacing 色阶 | 13 个值 |
+| border-radius 色阶 | 8 个值 |
 
 ---
 
-## 📎 Origem
+## 📎 来源
 
-- Figma: [Alpha - Guia de Estilos](https://www.figma.com/design/aFwjZ4z4swHMj7lhhttaVW/Alpha---Guia-de-Estilos)
-- Formato: [W3C Design Tokens Community Group](https://design-tokens.github.io/community-group/format/)
-- Tool recomendada: [Style Dictionary](https://amzn.github.io/style-dictionary)
+- Figma：[Alpha - Guia de Estilos](https://www.figma.com/design/aFwjZ4z4swHMj7lhhttaVW/Alpha---Guia-de-Estilos)
+- 格式：[W3C Design Tokens Community Group](https://design-tokens.github.io/community-group/format/)
+- 推荐工具：[Style Dictionary](https://amzn.github.io/style-dictionary)

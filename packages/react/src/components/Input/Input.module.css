@@ -1,12 +1,12 @@
 /*
  * Input — Alpha (Design System)
  *
- * Segue o mesmo contrato do Button: consome apenas variáveis semânticas
- * (var(--text-*), var(--border-*), var(--container-*)) para que o tema
- * light/dark funcione trocando apenas `data-theme` no <html>.
+ * 沿用 Button 的约定：只消费语义变量
+ * （var(--text-*)、var(--border-*)、var(--container-*)），
+ * 这样只需切换 <html> 上的 `data-theme` 即可切换 light/dark 主题。
  *
- * Matriz: 2 Variants (default/filled) × 3 Sizes (sm/md/lg) + estados
- * hover/focus/disabled/error. Ícones são ReactNode (svg inline na demo).
+ * 矩阵：2 种变体（default/filled）× 3 种尺寸（sm/md/lg）+ hover/focus/
+ * disabled/error 状态。图标为 ReactNode（示例中用内联 svg）。
  */
 
 .field {
@@ -68,7 +68,7 @@
   cursor: not-allowed;
 }
 
-/* --- Variant filled: fundo preenchido em vez de outline sutil --- */
+/* --- Variant filled：填充背景，而非细微描边 --- */
 .variant-filled {
   background-color: var(--container-neutral-base-default);
 }
@@ -76,7 +76,7 @@
   background-color: var(--container-neutral-base-hover);
 }
 
-/* --- Error: borda e texto crítico --- */
+/* --- Error：critical 色边框与文字 --- */
 .input.error,
 .input.error:hover:not(:disabled) {
   box-shadow: inset 0 0 0 1px var(--border-critical);
@@ -89,10 +89,9 @@
   color: var(--text-critical);
 }
 
-/* --- Sizes ---
-   Paddings em px pelo mesmo motivo do Button: a escala --spacing-* deste
-   repo está deslocada um step em relação ao Figma. Line-height/font-size
-   vêm dos tokens de typography. */
+/* --- 尺寸 ---
+   padding 用 px，原因同 Button：本仓库的 --spacing-* 刻度比 Figma
+   整体偏移了一档。line-height/font-size 来自 typography token。 */
 .size-sm {
   min-height: 32px;
   padding: 6px 12px;
@@ -112,7 +111,7 @@
   line-height: var(--typography-line-height-24);
 }
 
-/* --- Ícones --- */
+/* --- 图标 --- */
 .icon {
   position: absolute;
   display: inline-flex;

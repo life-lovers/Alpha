@@ -39,7 +39,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
     .filter(Boolean)
     .join(' ');
 
-  // Se interativo, expõe affordance de teclado (Enter/Espaço disparam onClick).
+  // 可交互时提供键盘操作支持（Enter/空格 触发 onClick）。
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event);
     if (interactive && !event.defaultPrevented && (event.key === 'Enter' || event.key === ' ')) {

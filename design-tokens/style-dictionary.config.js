@@ -1,32 +1,31 @@
 /**
  * Style Dictionary — Alpha Design Tokens
  *
- * Gera três arquivos CSS separados para suportar troca de tema light/dark:
+ * 生成三个独立的 CSS 文件以支持 light/dark 主题切换：
  *
- *   dist/css/base.css         → tokens não-temáticos (color primitives, spacing,
- *                                border-radius, border-width, size, typography)
- *                                sob :root
- *   dist/css/theme-light.css  → semantic.light.* com prefixo "semantic-light-"
- *                                removido, sob :root, [data-theme="light"]
- *   dist/css/theme-dark.css   → semantic.dark.* com prefixo "semantic-dark-"
- *                                removido, sob [data-theme="dark"]
- *   dist/css/tokens.css       → entrypoint que importa os três
+ *   dist/css/base.css         → 非主题 token（原始色值、spacing、
+ *                                border-radius、border-width、size、typography）
+ *                               挂在 :root 下
+ *   dist/css/theme-light.css  → semantic.light.*，去掉 "semantic-light-"
+ *                               前缀，挂在 :root, [data-theme="light"]
+ *   dist/css/theme-dark.css   → semantic.dark.*，去掉 "semantic-dark-"
+ *                               前缀，挂在 [data-theme="dark"]
+ *   dist/css/tokens.css       → 汇总入口，导入上述三个文件
  *
- *   dist/ts/tokens.ts         → objeto JS tipado (todos os tokens)
- *   dist/ts/tokens.d.ts       → tipos TypeScript
- *   dist/json/tokens.json     → JSON flat resolvido
+ *   dist/ts/tokens.ts         → 带类型的 JS 对象（全部 token）
+ *   dist/ts/tokens.d.ts       → TypeScript 类型声明
+ *   dist/json/tokens.json     → 已解析值的扁平 JSON
  *
- * Regra: componentes consomem var(--button-primary-default), nunca
- * var(--color-brand-blue-600). A troca de tema acontece em
- * <html data-theme="light|dark">.
+ * 规则：组件消费 var(--button-primary-default)，绝不消费
+ * var(--color-brand-blue-600)。主题切换通过
+ * <html data-theme="light|dark"> 完成。
  */
 
 import StyleDictionary from 'style-dictionary';
 
-// Formato customizado: gera CSS vars opcionalmente sob um seletor diferente
-// de :root e opcionalmente removendo um prefixo do nome. Composites de
-// tipografia (typescale.*) são pulados porque não fazem sentido como CSS var
-// única — consumir via @alpha/tokens (TS) em vez disso.
+// 自定义格式：可选择在不同于 :root 的选择器下生成 CSS vars，
+// 并可选择去掉变量名前缀。排版复合值（typescale.*）会被跳过，
+// 因为它们不适合作为单个 CSS var —— 请改用 @alpha/tokens (TS) 消费。
 StyleDictionary.registerFormat({
   name: 'css/themed-variables',
   format: ({ dictionary, options = {} }) => {

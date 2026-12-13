@@ -1,9 +1,8 @@
 /*
  * Badge — Alpha (Design System)
  *
- * Etiqueta curta de status. 6 variants semânticas que consomem pares
- * container-status-*-tint (fundo) + text-* (foreground), garantindo
- * contraste correto nos temas light e dark.
+ * 短状态标签。6 种语义变体，成对消费 container-status-*-tint（背景）
+ * + text-*（前景）token，确保在 light 和 dark 主题下都有正确的对比度。
  */
 
 .badge {

@@ -17,12 +17,12 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantLabels: Record<BadgeVariant, string> = {
-  neutral: 'neutro',
-  primary: 'primário',
-  success: 'sucesso',
-  warning: 'atenção',
-  critical: 'crítico',
-  info: 'informação'
+  neutral: '中性',
+  primary: '主要',
+  success: '成功',
+  warning: '注意',
+  critical: '严重',
+  info: '信息'
 };
 
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
@@ -45,5 +45,5 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   );
 });
 
-// Expõe o rótulo legível de cada variante (útil p/ tooltip/aria em consumers).
+// 暴露每种变体的可读标签（便于消费方用于 tooltip/aria）。
 export const getBadgeVariantLabel = (variant: BadgeVariant): string => variantLabels[variant];

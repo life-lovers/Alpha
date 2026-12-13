@@ -1,10 +1,9 @@
 /*
  * Card — Alpha (Design System)
  *
- * Container de conteúdo com 3 variants. Elevação é simulada com
- * var(--container-neutral-*) + sombra neutra (tokens não têm shadow
- * dedicado, então usamos rgba neutro — coerente com o tema claro/escuro
- * porque a sombra é sutil em ambos). Tudo o mais vem de tokens semânticos.
+ * 内容容器，提供 3 种变体。立体感通过 var(--container-neutral-*) + 
+ * 中性阴影模拟（token 中没有专门的 shadow，所以用中性 rgba —— 
+ * 因为阴影很轻微，在明暗主题下都协调）。其余颜色全部来自语义 token。
  */
 
 .card {
@@ -32,7 +31,7 @@
   background-color: var(--container-neutral-base-default);
 }
 
-/* --- Interactive: hover/focus affordance --- */
+/* --- Interactive：hover/focus 交互反馈 --- */
 .interactive {
   cursor: pointer;
 }
@@ -48,7 +47,7 @@
   box-shadow: 0 0 0 2px var(--container-neutral-base-default), 0 0 0 4px var(--border-accent);
 }
 
-/* --- Paddings --- */
+/* --- 内边距 --- */
 .padding-none {
   padding: 0;
 }

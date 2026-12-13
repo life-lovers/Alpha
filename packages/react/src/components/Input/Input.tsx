@@ -5,7 +5,7 @@ import styles from './Input.module.css';
 export type InputSize = 'sm' | 'md' | 'lg';
 export type InputVariant = 'default' | 'filled';
 
-// `size` 在原生 input 是 number（字符宽度）；这里复用为 clothing size，故 Omit 掉。
+// 原生 input 的 size 是 number（字符宽度）；这里复用为衣服尺码语义，故用 Omit 去掉。
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   variant?: InputVariant;
   size?: InputSize;
@@ -34,7 +34,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   },
   ref
 ) {
-  // id estável para associar <label> e aria-describedby ao <input>.
+  // 生成稳定的 id，用于把 <label> 和 aria-describedby 关联到 <input>。
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const helperId = `${inputId}-helper`;
