@@ -1,0 +1,111 @@
+/*
+ * Alert — Alpha (Design System)
+ *
+ * 反馈类提示条。4 种语义变体，成对消费 container-status-*-tint（背景）
+ * + text-*（前景）+ border-*（描边）token，随 light / dark 主题自动切换。
+ * 布局：左侧图标区 + 右侧内容（标题 + 描述），可关闭时右上角出现关闭按钮。
+ */
+
+.alert {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: var(--border-radius-md);
+  font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-20);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--typography-font-weight-bold);
+}
+
+.description {
+  color: inherit;
+}
+
+.dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: -2px -4px 0 0;
+  border: 0;
+  border-radius: var(--border-radius-xs);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  opacity: 0.7;
+  transition: opacity 120ms ease;
+}
+
+.dismiss:hover {
+  opacity: 1;
+}
+
+/* 关闭按钮的可见焦点环：内层中性环 + 外层强调环。 */
+.dismiss:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--container-neutral-base-default),
+    0 0 0 4px var(--border-accent);
+}
+
+.dismissIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+
+/* ============ 变体：背景 / 前景 / 描边三者成对语义 token ============ */
+
+.variant-info {
+  background-color: var(--container-status-info-tint);
+  color: var(--text-info);
+  border-color: var(--border-info);
+}
+
+.variant-success {
+  background-color: var(--container-status-success-tint);
+  color: var(--text-success);
+  border-color: var(--border-success);
+}
+
+.variant-warning {
+  background-color: var(--container-status-warning-tint);
+  color: var(--text-warning);
+  border-color: var(--border-warning);
+}
+
+.variant-critical {
+  background-color: var(--container-status-critical-tint);
+  color: var(--text-critical);
+  border-color: var(--border-critical);
+}

@@ -1,0 +1,101 @@
+/*
+ * Tabs — Alpha（奥法）设计系统
+ *
+ * 线形（line）与胶囊（pill）两种外观。激活态使用 text-primary、
+ * border-primary 与 container-primary-tint，与 Button secondary 保持一致。
+ */
+
+.tabs {
+  display: block;
+  color: var(--text-default);
+  font-family: var(--typography-font-family-titulos), 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-24);
+}
+
+.list {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--border-radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: var(--typography-font-size-sm);
+  font-weight: var(--typography-font-weight-medium);
+  line-height: var(--typography-line-height-16);
+  letter-spacing: var(--typography-letter-spacing-tight);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.tab:not(:disabled):hover {
+  background-color: var(--container-neutral-base-hover);
+}
+
+.tab:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--container-neutral-base-default),
+    0 0 0 4px var(--border-accent);
+}
+
+.tab:disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.panel {
+  padding: 16px 0;
+  color: var(--text-muted);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+/* 线形：用底边强调当前标签，未选中标签使用较弱的边框色。 */
+.variant-line .list {
+  gap: 8px;
+}
+
+.variant-line .tab {
+  border-radius: 0;
+  box-shadow: inset 0 -2px 0 var(--border-muted);
+}
+
+.variant-line .tab[aria-selected='true'] {
+  color: var(--text-primary);
+  box-shadow: inset 0 -2px 0 var(--border-primary);
+}
+
+.variant-line .tab:focus-visible {
+  border-radius: var(--border-radius-pill);
+}
+
+/* 胶囊：整组使用中性底，当前标签用 primary tint 与边框强调。 */
+.variant-pill .list {
+  width: fit-content;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border-muted);
+  border-radius: var(--border-radius-pill);
+  background-color: var(--container-neutral-base-default);
+}
+
+.variant-pill .tab[aria-selected='true'] {
+  background-color: var(--container-primary-tint);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-primary);
+}

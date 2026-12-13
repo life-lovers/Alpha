@@ -1,0 +1,141 @@
+/*
+ * Radio — Alpha (Design System)
+ *
+ * 沿用 Input / Button / Checkbox 的约定：只消费语义变量
+ * （var(--text-*)、var(--border-*)、var(--container-*)、var(--button-*)），
+ * 这样只需切换 <html> 上的 `data-theme` 即可切换 light/dark 主题。
+ *
+ * 结构：原生 <input type="radio"> 视觉隐藏但仍可聚焦、可被屏幕阅读器识别；
+ * 自定义圆形用相邻的 <span> 绘制，并通过 `input:checked + span` 兄弟选择器切换选中态。
+ * 互斥分组由原生 `name` 属性实现，无需 JavaScript。
+ */
+
+.field {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system,
+    sans-serif;
+}
+
+/* label 包裹 input 与自定义圆形，保证整行可点击；htmlFor 仍由 useId 关联。 */
+.label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-20);
+  color: var(--text-default);
+}
+
+/* 视觉隐藏：保留在可访问性树与 Tab 顺序中，不用 display:none / visibility:hidden。 */
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.labelText {
+  display: inline-block;
+}
+
+/* 自定义圆形：未选中为默认描边，选中后描边变主色并显示实心圆点。 */
+.box {
+  position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 0;
+  border-radius: var(--border-radius-pill);
+  background-color: var(--background-default);
+  box-shadow: inset 0 0 0 1px var(--border-default);
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+/* 实心圆点：未选中时缩放为 0，选中后还原。 */
+.box::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--border-radius-pill);
+  background-color: var(--button-primary-default);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 120ms ease;
+}
+
+.label:hover .input:not(:disabled) + .box {
+  box-shadow: inset 0 0 0 1px var(--border-primary);
+}
+
+.input:checked + .box {
+  box-shadow: inset 0 0 0 1px var(--border-primary);
+}
+
+.input:checked + .box::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* 可见焦点：内层中性环（2px）+ 外层强调环（4px），与 Button 一致。 */
+.input:focus-visible + .box {
+  box-shadow:
+    0 0 0 2px var(--container-neutral-base-default),
+    0 0 0 4px var(--border-accent);
+}
+
+/* 禁用态：圆形与文字同时降级。 */
+.input:disabled + .box {
+  background-color: var(--container-neutral-base-disabled);
+  box-shadow: inset 0 0 0 1px var(--border-disabled);
+}
+
+.input:disabled + .box::after {
+  background-color: var(--icon-disabled);
+}
+
+.input:disabled ~ .labelText {
+  color: var(--text-disabled);
+}
+
+.disabled {
+  cursor: not-allowed;
+}
+
+/* 错误态：描边与圆点改用 critical 语义色，焦点环同步。 */
+.input.error + .box,
+.input.error:hover:not(:disabled) + .box,
+.input.error:checked + .box {
+  box-shadow: inset 0 0 0 1px var(--border-critical);
+}
+
+.input.error + .box::after {
+  background-color: var(--button-critical-default);
+}
+
+.input.error:focus-visible + .box {
+  box-shadow:
+    0 0 0 2px var(--container-neutral-base-default),
+    0 0 0 4px var(--border-critical);
+}
+
+.helperText {
+  font-size: var(--typography-font-size-xs);
+  line-height: var(--typography-line-height-16);
+  color: var(--text-muted);
+}
+
+.helperError {
+  color: var(--text-critical);
+}

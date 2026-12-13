@@ -1,0 +1,153 @@
+/*
+ * Select — Alpha (Design System)
+ *
+ * 沿用 Input/Button 的约定：只消费语义变量
+ * （var(--text-*)、var(--border-*)、var(--container-*)），
+ * 这样只需切换 <html> 上的 `data-theme` 即可切换 light/dark 主题。
+ *
+ * 矩阵：2 种变体（default/filled）× 3 种尺寸（sm/md/lg）+ hover/focus/
+ * disabled/error 状态。基于原生 <select>，右侧箭头为内联 SVG。
+ */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: fit-content;
+  font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system,
+    sans-serif;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.label {
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-20);
+  font-weight: var(--typography-font-weight-medium);
+  color: var(--text-default);
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  outline: none;
+  border-radius: var(--border-radius-md);
+  background-color: var(--background-default);
+  color: var(--text-default);
+  box-shadow: inset 0 0 0 1px var(--border-default);
+  font-family: inherit;
+  /* 去掉浏览器原生下拉箭头，改用内联 SVG（见 .arrow）。 */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  transition: box-shadow 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.select:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--border-primary);
+}
+
+.select:focus-visible {
+  box-shadow: 0 0 0 2px var(--container-neutral-base-default), 0 0 0 4px var(--border-accent);
+}
+
+.select:disabled {
+  color: var(--text-disabled);
+  background-color: var(--container-neutral-base-disabled);
+  box-shadow: inset 0 0 0 1px var(--border-disabled);
+  cursor: not-allowed;
+}
+
+/* 选项文本交由浏览器渲染；占位项即 value="" 且 disabled 的首个 option。 */
+
+/* --- Variant filled：填充背景，而非细微描边 --- */
+.variant-filled {
+  background-color: var(--container-neutral-base-default);
+}
+.variant-filled:hover:not(:disabled) {
+  background-color: var(--container-neutral-base-hover);
+}
+
+/* --- Error：critical 色边框与聚焦环 --- */
+.select.error,
+.select.error:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--border-critical);
+}
+.select.error:focus-visible {
+  box-shadow: 0 0 0 2px var(--container-neutral-base-default), 0 0 0 4px var(--border-critical);
+}
+
+.helperError {
+  color: var(--text-critical);
+}
+
+/* --- 尺寸 ---
+   padding 用 px，原因同 Input：本仓库的 --spacing-* 刻度比 Figma
+   整体偏移了一档。右侧留出 38px 给箭头。
+   line-height/font-size 来自 typography token。 */
+.size-sm {
+  min-height: 32px;
+  padding: 6px 38px 6px 12px;
+  font-size: var(--typography-font-size-xs);
+  line-height: var(--typography-line-height-16);
+}
+.size-md {
+  min-height: 40px;
+  padding: 8px 38px 8px 16px;
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-20);
+}
+.size-lg {
+  min-height: 56px;
+  padding: 12px 38px 12px 16px;
+  font-size: var(--typography-font-size-base);
+  line-height: var(--typography-line-height-24);
+}
+
+/* --- 图标 / 箭头 --- */
+.icon {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--icon-muted);
+  pointer-events: none;
+}
+.iconLeft {
+  left: 12px;
+}
+.arrow {
+  right: 12px;
+}
+.select:disabled ~ .arrow {
+  color: var(--icon-disabled);
+}
+.size-sm .icon {
+  width: 16px;
+  height: 16px;
+}
+.size-md .icon,
+.size-lg .icon {
+  width: 20px;
+  height: 20px;
+}
+.hasIconLeft {
+  padding-left: 38px;
+}
+
+.helperText {
+  font-size: var(--typography-font-size-xs);
+  line-height: var(--typography-line-height-16);
+  color: var(--text-muted);
+}

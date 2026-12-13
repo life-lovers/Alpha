@@ -1,0 +1,105 @@
+/*
+ * Modal — Alpha（奥法）设计系统
+ *
+ * 固定遮罩 + 居中面板。颜色只引用语义 token；
+ * 遮罩本身使用中性半透明 rgba，其余位置不硬编码色值。
+ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(9, 9, 11, 0.56);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100vh - 48px);
+  background-color: var(--background-default);
+  color: var(--text-default);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--border-radius-lg);
+  font-family: var(--typography-font-family-titulos), 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-24);
+  overflow: hidden;
+}
+
+.size-sm {
+  max-width: 360px;
+}
+
+.size-md {
+  max-width: 520px;
+}
+
+.size-lg {
+  max-width: 720px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px 0;
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  color: var(--text-default);
+  font-size: var(--typography-font-size-lg);
+  font-weight: var(--typography-font-weight-medium);
+  line-height: var(--typography-line-height-32);
+  letter-spacing: var(--typography-letter-spacing-tight);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.close:hover {
+  background-color: var(--container-neutral-base-hover);
+  color: var(--text-default);
+}
+
+.close:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--container-neutral-base-default),
+    0 0 0 4px var(--border-accent);
+}
+
+.body {
+  padding: 16px 24px 24px;
+  color: var(--text-muted);
+  overflow-y: auto;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-muted);
+  background-color: var(--container-neutral-base-default);
+}

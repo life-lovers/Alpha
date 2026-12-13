@@ -1,0 +1,81 @@
+/*
+ * Progress — Alpha (Design System)
+ *
+ * 进度条。轨道使用 container-neutral-base-default，填充条按变体取
+ * container-primary-default / container-status-*-default 语义 token，
+ * 随 light / dark 主题自动切换。宽度由组件按 value / max 计算后内联注入。
+ */
+
+.progress {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.label {
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-20);
+  color: var(--text-default);
+}
+
+.value {
+  font-size: var(--typography-font-size-xs);
+  line-height: var(--typography-line-height-16);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  width: 100%;
+  background-color: var(--container-neutral-base-default);
+  border-radius: var(--border-radius-pill);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: var(--border-radius-pill);
+  transition: width 200ms ease, background-color 120ms ease;
+}
+
+/* ============ 尺寸 ============ */
+
+.size-sm .track {
+  height: 4px;
+}
+
+.size-md .track {
+  height: 8px;
+}
+
+.size-lg .track {
+  height: 12px;
+}
+
+/* ============ 变体：填充条前景色 ============ */
+
+.variant-primary {
+  background-color: var(--container-primary-default);
+}
+
+.variant-success {
+  background-color: var(--container-status-success-default);
+}
+
+.variant-warning {
+  background-color: var(--container-status-warning-default);
+}
+
+.variant-critical {
+  background-color: var(--container-status-critical-default);
+}
