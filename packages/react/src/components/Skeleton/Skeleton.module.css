@@ -1,0 +1,66 @@
+/*
+ * Skeleton — Alpha (Design System)
+ *
+ * 骨架屏占位。底色取 border-default 语义 token，随 light / dark 主题自动切换。
+ * 动画用 @keyframes pulse，prefers-reduced-motion 下停止。
+ * 宽高、直径、行数由组件内联注入；text 多行时末行宽度由组件设为 60%。
+ */
+
+.skeleton {
+  box-sizing: border-box;
+}
+
+/* ============ 形态 ============ */
+
+.variant-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.line {
+  height: 16px;
+  border-radius: var(--border-radius-sm);
+  background-color: var(--border-default);
+}
+
+.variant-rect {
+  min-width: 48px;
+  min-height: 16px;
+  border-radius: var(--border-radius-sm);
+  background-color: var(--border-default);
+}
+
+.variant-circle {
+  border-radius: var(--border-radius-pill);
+  background-color: var(--border-default);
+}
+
+/* ============ 动画 ============ */
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animated.variant-rect,
+.animated.variant-circle,
+.animated .line {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ============ 降低动态效果 ============ */
+
+@media (prefers-reduced-motion: reduce) {
+  .animated.variant-rect,
+  .animated.variant-circle,
+  .animated .line {
+    animation: none;
+  }
+}

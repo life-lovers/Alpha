@@ -1,0 +1,104 @@
+/*
+ * Tooltip — Alpha（奥法）设计系统
+ *
+ * 纯 CSS 驱动的文字提示：hover / focus-within 显示，无需 JS 定时器。
+ * delay 通过内联的 CSS 变量 --tooltip-delay 传给 transition-delay，
+ * 因此显示延迟仍可按毫秒配置，隐藏则立即生效。
+ * 颜色只引用语义 token；阴影使用中性 rgba。
+ */
+
+.root {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+  border-radius: var(--border-radius-md);
+  outline: none;
+}
+
+/* 可见焦点环参照 Button：内层中性环（2px）+ 外层强调环（4px）。 */
+.root:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--container-neutral-base-default),
+    0 0 0 4px var(--border-accent);
+}
+
+.bubble {
+  position: absolute;
+  z-index: 1000;
+  width: max-content;
+  max-width: 240px;
+  padding: 6px 10px;
+  border-radius: var(--border-radius-md);
+  background-color: var(--container-neutral-raised-default);
+  color: var(--text-default);
+  font-family: var(--typography-font-family-titulos), 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: var(--typography-font-size-xs);
+  font-weight: var(--typography-font-weight-regular);
+  line-height: var(--typography-line-height-16);
+  letter-spacing: var(--typography-letter-spacing-tight);
+  box-shadow: 0 4px 12px rgba(9, 9, 11, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 120ms ease, visibility 120ms ease;
+  transition-delay: 0ms;
+}
+
+/* 只用直接子选择器，避免嵌套 Tooltip 时误触发父级气泡。 */
+.root:hover > .bubble,
+.root:focus-within > .bubble {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: var(--tooltip-delay, 200ms);
+}
+
+/* 小箭头：旋转方块，颜色与气泡一致。 */
+.bubble::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--container-neutral-raised-default);
+  transform: rotate(45deg);
+}
+
+.placement-top {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.placement-top::after {
+  bottom: -4px;
+  left: calc(50% - 4px);
+}
+
+.placement-bottom {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.placement-bottom::after {
+  top: -4px;
+  left: calc(50% - 4px);
+}
+
+.placement-left {
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.placement-left::after {
+  right: -4px;
+  top: calc(50% - 4px);
+}
+
+.placement-right {
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.placement-right::after {
+  left: -4px;
+  top: calc(50% - 4px);
+}

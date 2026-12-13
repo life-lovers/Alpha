@@ -1,0 +1,91 @@
+/*
+ * Breadcrumb — Alpha (Design System)
+ *
+ * 面包屑导航，语义结构为 <nav aria-label="面包屑"> + <ol>。
+ * 非末项为链接（有 href 渲染 <a>，否则渲染 button），末项为当前页且不可点击。
+ * 颜色全部使用语义 token：链接用 --link-*，弱化文字与分隔符用 --text-muted，
+ * 随 light / dark 主题自动切换。
+ */
+
+.breadcrumb {
+  font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-20);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  min-width: 0;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--border-radius-xs);
+  background: transparent;
+  color: var(--link-default);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transition: color 120ms ease;
+}
+
+.link:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+.link:active {
+  color: var(--link-pressed);
+}
+
+/* 链接的可见焦点环：内层中性环 + 外层强调环。 */
+.link:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--container-neutral-base-default),
+    0 0 0 4px var(--border-accent);
+}
+
+.current {
+  color: var(--text-muted);
+  font-weight: var(--typography-font-weight-medium);
+}
+
+.separator {
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.ellipsis {
+  color: var(--text-muted);
+  letter-spacing: var(--typography-letter-spacing-wide);
+}
+
+/* 仅供屏幕阅读器朗读省略的项数，不占据视觉空间。 */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

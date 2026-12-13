@@ -1,0 +1,134 @@
+/*
+ * Avatar — Alpha (Design System)
+ *
+ * 用户头像：图片加载失败自动回退到文字（中文名取前两字 / 英文名取首字母），
+ * 5 种尺寸 × 4 种在线状态 × 2 种形状。
+ *
+ * 关于 token：
+ *   - 回退背景用 `--container-primary-tint`，文字用 `--text-primary`，
+ *     成对消费，确保 light / dark 主题下都有足够对比度。
+ *   - 状态小圆点用 `--container-status-*-default` 语义 token，
+ *     边框固定为 `--background-default`，从而与任意容器背景分离。
+ *   - 尺寸/圆角来自 `--size-*` 与 `--border-radius-*`，颜色不含硬编码值。
+ */
+
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  vertical-align: middle;
+  /* 状态点需要溢出到头像边缘之外，因此这里不裁剪。 */
+  overflow: visible;
+  font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system,
+    sans-serif;
+  font-weight: var(--typography-font-weight-medium);
+  line-height: 1;
+  user-select: none;
+}
+
+.image,
+.fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.fallback {
+  background-color: var(--container-primary-tint);
+  color: var(--text-primary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ============ 形状 ============ */
+
+.shape-circle,
+.shape-circle .image,
+.shape-circle .fallback {
+  border-radius: var(--border-radius-pill);
+}
+
+.shape-square,
+.shape-square .image,
+.shape-square .fallback {
+  border-radius: var(--border-radius-md);
+}
+
+/* ============ 尺寸 ============ */
+
+.size-xs {
+  width: var(--size-24);
+  height: var(--size-24);
+  font-size: var(--typography-font-size-xs);
+}
+.size-sm {
+  width: var(--size-32);
+  height: var(--size-32);
+  font-size: var(--typography-font-size-xs);
+}
+.size-md {
+  width: var(--size-40);
+  height: var(--size-40);
+  font-size: var(--typography-font-size-sm);
+}
+.size-lg {
+  width: var(--size-48);
+  height: var(--size-48);
+  font-size: var(--typography-font-size-base);
+}
+.size-xl {
+  width: var(--size-64);
+  height: var(--size-64);
+  font-size: var(--typography-font-size-lg);
+}
+
+/* ============ 在线状态点 ============ */
+
+.status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  border: 2px solid var(--background-default);
+  border-radius: var(--border-radius-pill);
+}
+
+.size-xs .status,
+.size-sm .status {
+  width: 10px;
+  height: 10px;
+  border-width: var(--border-width-medium);
+}
+.size-md .status,
+.size-lg .status {
+  width: 12px;
+  height: 12px;
+}
+.size-xl .status {
+  width: 16px;
+  height: 16px;
+  border-width: var(--border-width-thick);
+}
+
+.status-online {
+  background-color: var(--container-status-success-default);
+}
+.status-offline {
+  background-color: var(--container-status-overlay-default);
+}
+.status-busy {
+  background-color: var(--container-status-critical-default);
+}
+.status-away {
+  background-color: var(--container-status-warning-default);
+}

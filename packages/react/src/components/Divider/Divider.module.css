@@ -1,0 +1,120 @@
+/*
+ * Divider — Alpha (Design System)
+ *
+ * 分割线：水平/垂直两种方向，支持文字标签（线在文字两侧）、
+ * 3 档间距与实线/虚线。
+ *
+ * 关于 token：
+ *   - 线色统一使用 `--border-default`，文字使用 `--text-secondary`，
+ *     在 light / dark 主题下自动切换。
+ *   - 间距复用 `--spacing-*` 刻度；虚线用 currentColor 无关的双色渐变实现，
+ *     同样只引用语义 token，不含硬编码色值。
+ */
+
+.divider {
+  box-sizing: border-box;
+  border: 0;
+  margin: 0;
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system,
+    sans-serif;
+}
+
+/* ============ 水平 ============ */
+
+.orientation-horizontal {
+  width: 100%;
+}
+
+/* 无标签：一根 1px 的线 */
+.orientation-horizontal:not(.withLabel) {
+  height: var(--border-width-medium);
+  background-color: var(--border-default);
+}
+
+/* 带标签：flex + 伪元素，让线均匀分布在文字两侧 */
+.orientation-horizontal.withLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.orientation-horizontal.withLabel::before,
+.orientation-horizontal.withLabel::after {
+  content: '';
+  flex: 1 1 0;
+  height: var(--border-width-medium);
+  background-color: var(--border-default);
+}
+
+.label {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  font-size: var(--typography-font-size-xs);
+  line-height: var(--typography-line-height-16);
+  white-space: nowrap;
+}
+
+/* ============ 垂直 ============ */
+
+.orientation-vertical {
+  display: inline-block;
+  width: var(--border-width-medium);
+  height: 100%;
+  min-height: var(--size-24);
+  align-self: stretch;
+  background-color: var(--border-default);
+}
+
+/* ============ 虚线 ============ */
+
+.dashed.orientation-horizontal:not(.withLabel) {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--border-default) 0 4px,
+    transparent 4px 8px
+  );
+  background-color: transparent;
+}
+
+.dashed.orientation-horizontal.withLabel::before,
+.dashed.orientation-horizontal.withLabel::after {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--border-default) 0 4px,
+    transparent 4px 8px
+  );
+  background-color: transparent;
+}
+
+.dashed.orientation-vertical {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--border-default) 0 4px,
+    transparent 4px 8px
+  );
+  background-color: transparent;
+}
+
+/* ============ 间距 ============ */
+
+.spacing-sm {
+  margin: var(--spacing-xs) 0;
+}
+.spacing-md {
+  margin: var(--spacing-sm) 0;
+}
+.spacing-lg {
+  margin: var(--spacing-md) 0;
+}
+
+.orientation-vertical.spacing-sm {
+  margin: 0 var(--spacing-xs);
+}
+.orientation-vertical.spacing-md {
+  margin: 0 var(--spacing-sm);
+}
+.orientation-vertical.spacing-lg {
+  margin: 0 var(--spacing-md);
+}

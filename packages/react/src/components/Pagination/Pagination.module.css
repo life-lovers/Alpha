@@ -1,0 +1,72 @@
+/*
+ * Pagination — Alpha（奥法）设计系统
+ *
+ * 分页导航：上一页/下一页按钮 + 页码按钮，缺口以省略号「…」占位。
+ * 按钮复用 Button 组件；当前页激活态显式使用语义 token
+ * --button-primary-default / --button-primary-hover，随主题自动切换。
+ */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-20);
+  color: var(--text-default);
+}
+
+/* 总条数说明 */
+.total {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* 页码列表 */
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+}
+
+/* 上一页/下一页文字按钮：适当收窄内边距 */
+.list .navButton {
+  padding-inline: var(--spacing-xs);
+}
+
+/* 页码按钮：统一最小宽度 */
+.list .pageButton {
+  min-width: var(--size-32);
+  padding-inline: var(--spacing-2xs);
+}
+
+/* 当前页激活态：与 Button primary 一致，显式引用语义 token */
+.list .active,
+.list .active:hover:not(:disabled) {
+  background-color: var(--button-primary-default);
+  color: var(--text-inverted-default);
+}
+.list .active:hover:not(:disabled) {
+  background-color: var(--button-primary-hover);
+}
+.list .active:disabled {
+  background-color: var(--button-primary-disabled);
+  color: var(--text-disabled);
+}
+
+/* 省略号占位 */
+.ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--size-32);
+  color: var(--text-placeholder);
+  user-select: none;
+}

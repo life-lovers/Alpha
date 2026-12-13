@@ -1,0 +1,94 @@
+/*
+ * Table — Alpha（奥法）设计系统
+ *
+ * 语义化数据表格：<table> / <thead> / <tbody> / <th scope="col">。
+ * 支持三种尺寸、斑马纹、边框、悬停高亮与空状态。
+ *
+ * 关于 token 的说明：
+ *   - 仓库中不存在 `--container-neutral-subtle`，表头背景改用语义 token
+ *     `--container-neutral-base-disabled`（light/dark 均已定义）。
+ *   - 所有颜色均取自语义 token，随 data-theme 自动切换；不硬编码色值。
+ */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-20);
+  color: var(--text-default);
+  background-color: var(--background-default);
+}
+
+/* 表头 */
+.head {
+  /* 仅保留语义结构，样式写在 th 上 */
+}
+
+.head .cell {
+  background-color: var(--container-neutral-base-disabled);
+  color: var(--text-muted);
+  font-weight: var(--typography-font-weight-bold);
+}
+
+/* 单元格通用样式 */
+.cell {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-bottom: var(--border-width-thin) solid var(--border-default);
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* 对齐方式 */
+.align-left {
+  text-align: left;
+}
+.align-center {
+  text-align: center;
+}
+.align-right {
+  text-align: right;
+}
+
+/* ---------- 尺寸 ---------- */
+.size-sm .cell {
+  padding: var(--spacing-2xs) var(--spacing-xs);
+  font-size: var(--typography-font-size-xs);
+  line-height: var(--typography-line-height-16);
+}
+.size-md .cell {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-20);
+}
+.size-lg .cell {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--typography-font-size-base);
+  line-height: var(--typography-line-height-24);
+}
+
+/* 斑马纹：偶数行使用浅中性容器色 */
+.striped .body .row:nth-child(even) {
+  background-color: var(--container-neutral-base-default);
+}
+
+/* 边框：为整表与单元格补上默认色边框 */
+.bordered {
+  border: var(--border-width-medium) solid var(--border-default);
+}
+.bordered .cell {
+  border: var(--border-width-thin) solid var(--border-default);
+}
+
+/* 悬停高亮 */
+.hoverable .body .row:hover {
+  background-color: var(--container-neutral-base-hover);
+}
+
+/* 空状态 */
+.empty {
+  padding: var(--spacing-lg) var(--spacing-sm);
+  text-align: center;
+  color: var(--text-placeholder);
+}

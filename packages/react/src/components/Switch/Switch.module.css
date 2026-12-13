@@ -1,0 +1,133 @@
+/*
+ * Switch — Alpha (Design System)
+ *
+ * 沿用 Input / Checkbox / Button 的约定：只消费语义变量
+ * （var(--text-*)、var(--border-*)、var(--container-*)、var(--button-*)），
+ * 这样只需切换 <html> 上的 `data-theme` 即可切换 light/dark 主题。
+ *
+ * 结构：原生 <input type="checkbox" role="switch"> 视觉隐藏但仍可聚焦、可被屏幕
+ * 阅读器识别为开关；自定义轨道与滑块用相邻的 <span> 绘制，并通过
+ * `input:checked + span` 兄弟选择器切换选中态，无需 JavaScript。
+ * 点击 <label> 内的任意位置（轨道或文字）均可切换。
+ */
+
+.field {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system,
+    sans-serif;
+}
+
+/* label 包裹 input 与自定义轨道，保证整行可点击；htmlFor 仍由 useId 关联。 */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-20);
+  color: var(--text-default);
+}
+
+/* 视觉隐藏：保留在可访问性树与 Tab 顺序中，不用 display:none / visibility:hidden。 */
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.labelText {
+  display: inline-block;
+}
+
+/* 自定义轨道：未选中用默认描边色，选中后用主按钮色。 */
+.track {
+  position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: inline-flex;
+  border-radius: var(--border-radius-pill);
+  background-color: var(--border-default);
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+/* 滑块：绝对定位在轨道内，靠 --switch-thumb-travel 控制水平位移。 */
+.thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  box-sizing: border-box;
+  width: var(--switch-thumb-size);
+  height: var(--switch-thumb-size);
+  border-radius: var(--border-radius-pill);
+  background-color: var(--background-default);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+/* ============ 尺寸（Small / Default） ============ */
+
+.size-sm {
+  --switch-thumb-size: 14px;
+  --switch-thumb-travel: 14px;
+  width: 32px;
+  height: 18px;
+}
+
+.size-md {
+  --switch-thumb-size: 18px;
+  --switch-thumb-travel: 18px;
+  width: 40px;
+  height: 22px;
+}
+
+/* ============ 状态 ============ */
+
+.label:hover .input:not(:disabled):not(:checked) + .track {
+  background-color: var(--container-neutral-base-hover);
+}
+
+.input:checked + .track {
+  background-color: var(--button-primary-default);
+}
+
+.input:checked + .track .thumb {
+  transform: translateX(var(--switch-thumb-travel));
+}
+
+/* 可见焦点：内层中性环（2px）+ 外层强调环（4px），与 Button 一致。 */
+.input:focus-visible + .track {
+  box-shadow:
+    0 0 0 2px var(--container-neutral-base-default),
+    0 0 0 4px var(--border-accent);
+}
+
+/* 禁用态：轨道降级为 disabled 描边色，滑块背景同步降级。 */
+.input:disabled + .track {
+  background-color: var(--border-disabled);
+}
+
+.input:disabled + .track .thumb {
+  background-color: var(--container-neutral-base-disabled);
+}
+
+.input:disabled ~ .labelText {
+  color: var(--text-disabled);
+}
+
+.disabled {
+  cursor: not-allowed;
+}
+
+.helperText {
+  font-size: var(--typography-font-size-xs);
+  line-height: var(--typography-line-height-16);
+  color: var(--text-muted);
+}

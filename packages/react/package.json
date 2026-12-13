@@ -20,7 +20,9 @@
     "storybook": "storybook dev -p 6006",
     "prebuild-storybook": "npm --prefix ../../design-tokens run build",
     "build-storybook": "storybook build -o storybook-static",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run"
   },
   "dependencies": {
     "@alpha/tokens": "*"
@@ -33,13 +35,18 @@
     "@storybook/addon-essentials": "^8.4.7",
     "@storybook/addon-themes": "^8.4.7",
     "@storybook/react-vite": "^8.4.7",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "storybook": "^8.4.7",
     "typescript": "^5.6.3",
-    "vite": "^5.4.11"
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
   }
 }

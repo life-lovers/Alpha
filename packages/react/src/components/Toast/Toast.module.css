@@ -1,0 +1,125 @@
+/*
+ * Toast — Alpha (Design System)
+ *
+ * 通知条，用于向用户推送简短的即时反馈。
+ * 配色参照 Alert / Badge：--container-status-*-tint 背景 + --text-* / --border-* 成对语义 token。
+ * info / success 用 role="status"（aria-live="polite"），
+ * warning / critical 用 role="alert"（aria-live="assertive"）。
+ * 关闭按钮为内联 SVG 叉形图标，focus-visible 时显示可见焦点环。
+ */
+
+.toast {
+  position: relative;
+  display: flex;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+  border-width: var(--border-width-medium);
+  border-style: solid;
+  border-radius: var(--border-radius-md);
+  font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-20);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* 留出右上角关闭按钮的位置，避免正文与按钮重叠。 */
+.dismissible {
+  padding-right: 44px;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--size-20);
+  height: var(--size-20);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--typography-font-family-titulos), 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: var(--typography-font-weight-bold);
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-20);
+}
+
+.message {
+  word-break: break-word;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-2xs);
+}
+
+.dismiss {
+  position: absolute;
+  top: var(--spacing-xs);
+  right: var(--spacing-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-24);
+  height: var(--size-24);
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-xs);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  opacity: 0.7;
+  transition: opacity 120ms ease;
+}
+
+.dismiss:hover {
+  opacity: 1;
+}
+
+/* 关闭按钮的可见焦点环：内层中性环 + 外层强调环。 */
+.dismiss:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--container-neutral-base-default),
+    0 0 0 4px var(--border-accent);
+}
+
+.dismiss svg {
+  width: var(--size-16);
+  height: var(--size-16);
+}
+
+/* ============ 变体：背景 / 前景 / 描边三者成对语义 token ============ */
+
+.variant-info {
+  background-color: var(--container-status-info-tint);
+  color: var(--text-info);
+  border-color: var(--border-info);
+}
+
+.variant-success {
+  background-color: var(--container-status-success-tint);
+  color: var(--text-success);
+  border-color: var(--border-success);
+}
+
+.variant-warning {
+  background-color: var(--container-status-warning-tint);
+  color: var(--text-warning);
+  border-color: var(--border-warning);
+}
+
+.variant-critical {
+  background-color: var(--container-status-critical-tint);
+  color: var(--text-critical);
+  border-color: var(--border-critical);
+}

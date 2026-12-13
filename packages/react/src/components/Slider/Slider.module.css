@@ -1,0 +1,190 @@
+/*
+ * Slider — Alpha (Design System)
+ *
+ * 沿用 Input / Progress / Button 的约定：只消费语义变量
+ * （var(--text-*)、var(--border-*)、var(--container-*)），
+ * 这样只需切换 <html> 上的 `data-theme` 即可切换 light/dark 主题。
+ *
+ * 结构：原生 <input type="range"> 自带 aria-valuenow 与键盘操作，不做视觉隐藏。
+ * 已填充比例由组件按 value / min / max 计算后注入内联变量 --slider-progress，
+ * 轨道用线性渐变在填充色与 container-neutral-base-default 之间分段绘制；
+ * 填充色按 variant 取 container-primary-default / container-status-*-default。
+ */
+
+.slider {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.label {
+  font-size: var(--typography-font-size-sm);
+  line-height: var(--typography-line-height-20);
+  font-weight: var(--typography-font-weight-medium);
+  color: var(--text-default);
+}
+
+.value {
+  font-size: var(--typography-font-size-xs);
+  line-height: var(--typography-line-height-16);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ 尺寸 ============ */
+
+.size-sm {
+  --slider-track-height: 4px;
+  --slider-thumb-size: 12px;
+}
+
+.size-md {
+  --slider-track-height: 6px;
+  --slider-thumb-size: 16px;
+}
+
+.size-lg {
+  --slider-track-height: 8px;
+  --slider-thumb-size: 20px;
+}
+
+/* ============ 变体：填充条前景色 ============ */
+
+.variant-primary {
+  --slider-fill: var(--container-primary-default);
+}
+
+.variant-success {
+  --slider-fill: var(--container-status-success-default);
+}
+
+.variant-warning {
+  --slider-fill: var(--container-status-warning-default);
+}
+
+.variant-critical {
+  --slider-fill: var(--container-status-critical-default);
+}
+
+/* ============ 原生 range ============ */
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--slider-thumb-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* 轨道：--slider-progress 之前为填充色，之后为中性底色。 */
+.input::-webkit-slider-runnable-track {
+  box-sizing: border-box;
+  height: var(--slider-track-height);
+  border-radius: var(--border-radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--slider-fill) 0,
+    var(--slider-fill) var(--slider-progress),
+    var(--container-neutral-base-default) var(--slider-progress),
+    var(--container-neutral-base-default) 100%
+  );
+}
+
+.input::-moz-range-track {
+  box-sizing: border-box;
+  height: var(--slider-track-height);
+  border-radius: var(--border-radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--slider-fill) 0,
+    var(--slider-fill) var(--slider-progress),
+    var(--container-neutral-base-default) var(--slider-progress),
+    var(--container-neutral-base-default) 100%
+  );
+}
+
+/* 滑块：用 inset 环复用 variant 前景色，保持与轨道一致。 */
+.input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  margin-top: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2);
+  border: 0;
+  border-radius: var(--border-radius-pill);
+  background-color: var(--background-default);
+  box-shadow: inset 0 0 0 2px var(--slider-fill);
+  transition: box-shadow 120ms ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  border: 0;
+  border-radius: var(--border-radius-pill);
+  background-color: var(--background-default);
+  box-shadow: inset 0 0 0 2px var(--slider-fill);
+  transition: box-shadow 120ms ease;
+}
+
+/* 可见焦点：内层中性环（2px）+ 外层强调环（4px），与 Button 一致。 */
+.input:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 2px var(--container-neutral-base-default),
+    0 0 0 4px var(--border-accent),
+    inset 0 0 0 2px var(--slider-fill);
+}
+
+.input:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 2px var(--container-neutral-base-default),
+    0 0 0 4px var(--border-accent),
+    inset 0 0 0 2px var(--slider-fill);
+}
+
+/* 禁用态：轨道与滑块降级，去掉填充渐变。 */
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.input:disabled::-webkit-slider-runnable-track {
+  background: var(--border-disabled);
+}
+
+.input:disabled::-moz-range-track {
+  background: var(--border-disabled);
+}
+
+.input:disabled::-webkit-slider-thumb {
+  background-color: var(--container-neutral-base-disabled);
+  box-shadow: inset 0 0 0 2px var(--border-disabled);
+}
+
+.input:disabled::-moz-range-thumb {
+  background-color: var(--container-neutral-base-disabled);
+  box-shadow: inset 0 0 0 2px var(--border-disabled);
+}
+
+.disabled .label,
+.disabled .value {
+  color: var(--text-disabled);
+}
