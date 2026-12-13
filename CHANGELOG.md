@@ -57,6 +57,14 @@
 | 文档 | 测试规模口径全库同步 **28 文件 / 178 → 185 用例**（README、ROADMAP、PUBLISHING、DEPLOYMENT、vitest 配置注释、2 篇 MDX、`ci.yml` 步骤名）；历史沿革条目保留原值不改 |
 | 工程 | `.gitignore` 补 `/.workbuddy/` 与 `*.timestamp-*.mjs` 两条忽略规则，避免 `git add -A` 纳入自动化内部记忆与 Vite 临时产物（不删除任何已跟踪文件） |
 
+### 新增（2026-12-14 · 自动化小步增量第 3 轮）
+
+| 分类 | 内容 |
+|---|---|
+| 测试 | 补齐 `Breadcrumb` 分支用例 7 个：`maxItems` 折叠（首尾保留 / 省略号 / 省略项数）、`maxItems=1` 与未触发溢出的全量渲染分支、无 `href` 项渲染为 `<button>` 并触发 `onClick`、链接项 `onClick`、ReactNode separator 与 label、`className` / `forwardRef` / `rest` 透传；`Breadcrumb.tsx` 由 72.05% lines / 46.15% branches 提升至 **100% 全覆盖** |
+| 覆盖率 | 全库 lines/statements **94.76% → 95.99%**、branches **85.11% → 87.39%**（分母 336 → 341）、functions 94.23% 持平；四项阈值（85 / 85 / 85 / 75）不变 |
+| 文档 | 测试规模口径全库同步 **28 文件 / 185 → 192 用例**（README、ROADMAP、PUBLISHING、DEPLOYMENT、vitest 配置注释、2 篇 MDX、`ci.yml` 步骤名）；ROADMAP 覆盖率数字与进展段同步（任务状态仍 ✅ 已完成、未变化）；历史沿革条目保留原值不改 |
+
 > 以上仅为 `[Unreleased]` 段的细化条目，下方 `[0.1.0]` 候选快照及其演进阶段、修复记录等历史沿革内容保持不变。
 
 ## [0.1.0] - 2026-12-13（未发布 / Unreleased）

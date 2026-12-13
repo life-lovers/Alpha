@@ -39,7 +39,7 @@ jobs:
       - name: 2/11 令牌包入口可消费性检查
         run: node --input-type=module -e "await import('@alpha/tokens')"
 
-      - name: 3/11 运行单元测试（28 文件 / 185 用例）
+      - name: 3/11 运行单元测试（28 文件 / 192 用例）
         run: npm run test:run
 
       # v8 覆盖率：报告写在项目内 coverage/，阈值 lines/statements/functions 85、branches 75 防回归。

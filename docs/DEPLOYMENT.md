@@ -154,7 +154,7 @@ CI 的 `name` 为 `CI`，`deploy-pages.yml` **未**配置 `workflow_run` 监听 
 | 触发 | `push` / `pull_request` 到 `main` | `push` 到 `main` + `workflow_dispatch`（**未用** `workflow_run` 监听 `CI`） |
 | `permissions` | `contents: read` | `contents: read`、`pages: write`、`id-token: write` |
 | `concurrency` | `ci-${{ github.ref }}`，`cancel-in-progress: true` | `pages`，`cancel-in-progress: false` |
-| 职责 | 11 步校验：令牌编译、入口可消费性、185 用例、类型检查、构建 `@alpha/react`、验包、两项审计、构建 Storybook、校验产物 | 7 步：安装 → 构建 Storybook → 配置 / 上传 / 部署 Pages |
+| 职责 | 11 步校验：令牌编译、入口可消费性、192 用例、类型检查、构建 `@alpha/react`、验包、两项审计、构建 Storybook、校验产物 | 7 步：安装 → 构建 Storybook → 配置 / 上传 / 部署 Pages |
 | `npm run build-storybook` | 第 11/11 步（并校验 `index.html` 存在） | 第 4 步 |
 | 关系 | 两条链路**并行独立**运行，互不调用、互不阻断，也不共享产物（各自重新安装依赖并各自构建一次） | 同左 |
 
