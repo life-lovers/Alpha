@@ -11,7 +11,7 @@
 ```
 Figma Tokens      ─► design-tokens/ ──► Style Dictionary ──► tokens.css / tokens.ts
 Figma 组件         ──────────────────► packages/react/   ──► React + Storybook
-                                                          ──► GitHub CI ──► Vercel ──► 公开 URL
+                                                          ──► GitHub CI ──► Vercel / GitHub Pages ──► 公开 URL
 ```
 
 ## 目录结构
@@ -26,11 +26,12 @@ Figma 组件         ──────────────────► p
 ├── packages/
 │   └── react/             @alpha/react — 组件 + Storybook + 单元测试
 │       ├── src/components/   23 个组件
-│       ├── src/__tests__/    26 个测试文件 / 143 用例
+│       ├── src/__tests__/    28 个测试文件 / 171 用例
 │       ├── src/test/         Vitest 初始化
 │       └── .storybook/
 │
-├── .github/workflows/ci.yml   CI：测试 · 类型 · 构建
+├── .github/workflows/ci.yml          CI 校验链：测试 · 类型 · 构建 · 审计
+├── .github/workflows/deploy-pages.yml GitHub Pages 自动部署
 ├── vercel.json                Vercel 文档站部署配置
 └── package.json               (npm workspaces)
 ```
@@ -71,7 +72,7 @@ npm run test             # watch 模式
 npm run test:run         # 单次运行（CI 使用）
 ```
 
-当前状态：**26 个测试文件，143 个用例全部通过**。
+当前状态：**28 个测试文件，171 个用例全部通过**。
 
 > 说明：受运行环境限制，Vitest 配置将转译缓存重定向到项目内并采用单 worker 串行，
 > 以规避系统临时目录权限（EPERM）问题；CI 环境同样适用。
@@ -94,7 +95,7 @@ CI 校验链（见 `.github/workflows/ci.yml`）在每次 push / PR 到 `main` �
 |---|---|
 | 依赖 | `npm ci` 严格按 lockfile 安装 |
 | 令牌 | 编译设计令牌 |
-| 测试 | 运行单元测试（143 个用例） |
+| 测试 | 运行单元测试（171 个用例） |
 | 类型 | TypeScript 类型检查（`--noEmit`） |
 | 构建与验包 | 构建 `@alpha/react` 组件库并用 `verify-package.mjs` 校验包可消费性 |
 | 文档站 | 构建 Storybook 并校验产物 |
@@ -108,6 +109,8 @@ Storybook 被构建为静态站点输出到 `packages/react/storybook-static/`�
 - **产物目录**：`packages/react/storybook-static`
 
 在 Vercel 导入本仓库即可自动部署（Framework 选「Other / 无」），字体资源设置了长期缓存头。
+
+另有 **GitHub Pages 全自动链路**：`.github/workflows/deploy-pages.yml` 在 push 到 `main` 或手动触发时执行 `npm ci` → `npm run build-storybook` → `configure-pages` / `upload-pages-artifact` / `deploy-pages`，产物同上。需在仓库 **Settings → Pages → Source 选择 GitHub Actions** 后生效（待维护者确认）。两条路径的对比、启用步骤与排障见 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)。
 
 ## 设计令牌与主题
 

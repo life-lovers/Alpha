@@ -29,7 +29,18 @@
 |---|---|
 | 文档 | `README.md` 与 `docs/PUBLISHING.md` 的 CI 表述统一为「CI 校验链（见 `.github/workflows/ci.yml`）」，不再写死步数；测试规模更新为 26 个测试文件 / 143 个用例 |
 
-> 以上仅为 `[Unreleased]` 段的本轮细化条目，下方 `[0.1.0]` 候选快照及其演进阶段、修复记录等历史沿革内容保持不变。
+### 新增（夜间自主细化）
+
+| 分类 | 内容 |
+|---|---|
+| 质量 | 接入 `@vitest/coverage-v8` 覆盖率与四项阈值；新增 `scripts/verify-contrast.mjs` 零依赖 WCAG 2.1 对比度审计（报告模式，368 组配对如实暴露 130 组严重低对比，色值调整属设计决策待确认）；新增 28 个 SSR 用例（`@vitest-environment node`），23 组件全覆盖且无 DOM 依赖崩溃 |
+| 部署 | 新增 `.github/workflows/deploy-pages.yml`（configure-pages / upload-pages-artifact / deploy-pages）与 `docs/DEPLOYMENT.md`，作为 Vercel 之外的全自动 Pages 链路 |
+| 文档 | 新增 `docs/ROADMAP.md`：现状基线、P0–P2 优先级矩阵、明早统一确认清单、质量护栏 |
+| 工程 | CI 校验链扩为 11 步（+ 覆盖率阈值、+ 对比度报告）；根包加 `test:coverage`、`verify:contrast` 并纳入 `npm run verify`；`.gitignore` 忽略 `coverage/` |
+
+> 测试规模由 26 文件 / 143 用例增至 **28 文件 / 171 用例**。对比度脚本发现的设计问题、Pages Source 启用、npm 发包等需人工确认事项统一见 `docs/ROADMAP.md`。
+
+> 以上仅为 `[Unreleased]` 段的细化条目，下方 `[0.1.0]` 候选快照及其演进阶段、修复记录等历史沿革内容保持不变。
 
 ## [0.1.0] - 2026-12-13（未发布 / Unreleased）
 

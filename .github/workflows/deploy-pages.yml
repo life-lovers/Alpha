@@ -1,0 +1,69 @@
+# Alpha（奥法）设计系统 — GitHub Pages 全自动部署（Vercel 之外的备选链路）
+#
+# 触发方式决策：仅用 push(main) + workflow_dispatch，不采用 workflow_run 监听 CI 成功。
+# 理由（CI 的 name 是 `CI`，防循环是关键）：
+#   1) 若配置 workflow_run: workflows: ["CI"], types: [completed] 且判断
+#      github.event.workflow_run.conclusion == 'success'，同一次 push 会先由本文件的
+#      push 触发一次部署、再在 CI 完成后触发第二次部署，等于一次提交发布两遍，
+#      形成自我重复触发（循环）与并发排队；
+#   2) workflow_run 以默认分支最新代码为上下文运行，可能部署与 CI 验证通过的
+#      commit 不一致的版本；
+#   3) CI 在 PR 时也会运行，workflow_run 会让来自 PR 的事件间接触及带有
+#      pages: write / id-token: write 权限的部署链路，触发面更大；
+#   4) workflow_dispatch 已能覆盖「CI 绿灯后手动补发」的场景。
+# 因此本链路与 CI 并行独立：只负责构建与发布，不重复 CI 的测试 / 类型检查 / 审计。
+
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# deploy-pages 通过 OIDC 换取部署令牌，必须显式放开 id-token / pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 部署不该被新提交取消；同组排队，保证每次发布完整落地
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: 构建并发布 Storybook 到 GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js 22（与 lockfile 一致）
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: 严格按 lockfile 安装依赖
+        run: npm ci
+
+      # 根脚本 build-storybook = npm run tokens && npm run build-storybook --workspace @alpha/react
+      # 会先编译设计令牌，再把静态站输出到 packages/react/storybook-static/
+      - name: 构建 Storybook 静态站
+        run: npm run build-storybook
+
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 上传 Pages 产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: packages/react/storybook-static
+
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -19,8 +19,10 @@
     "build": "npm run tokens && npm run build --workspace @alpha/react",
     "test": "npm run test --workspace @alpha/react",
     "test:run": "npm run test:run --workspace @alpha/react",
+    "test:coverage": "npm run test:coverage --workspace @alpha/react",
     "verify:tokens": "node scripts/verify-tokens.mjs",
     "verify:components": "node scripts/verify-components.mjs",
-    "verify": "npm run verify:tokens && npm run verify:components && node scripts/verify-package.mjs"
+    "verify:contrast": "node scripts/verify-contrast.mjs",
+    "verify": "npm run verify:tokens && npm run verify:components && npm run verify:contrast && node scripts/verify-package.mjs"
   }
 }
