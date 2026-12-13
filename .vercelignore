@@ -1,0 +1,21 @@
+# 版本控制与本地配置
+.git
+.gitignore
+.DEPLOY_KEY_SETUP.md
+
+# 依赖与构建中间产物（Vercel 会自行 npm ci 并重建）
+node_modules
+design-tokens/dist
+**/storybook-static
+**/.vitest-cache
+**/.vitest-tmp
+
+# 测试代码不进入部署包（注意：stories.tsx 是 Storybook 的构建源，不能排除）
+**/__tests__
+**/*.test.tsx
+packages/react/src/test
+
+# 本地环境文件
+.env
+.env.*
+*.local

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# 同一分支上的新提交会取消仍在运行的旧任务，节省 CI 时间
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: 测试 · 类型 · 构建
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js 22（与 lockfile 一致）
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: 严格按 lockfile 安装依赖
+        run: npm ci
+
+      - name: 1/4 编译设计令牌
+        run: npm run tokens
+
+      - name: 2/4 运行单元测试（23 文件 / 88 用例）
+        run: npm run test:run
+
+      - name: 3/4 TypeScript 类型检查
+        run: npx tsc --noEmit -p packages/react/tsconfig.json
+
+      - name: 4/4 构建 Storybook 文档站（23 组件）
+        run: npm run build-storybook
+
+      - name: 校验产物存在
+        run: test -f packages/react/storybook-static/index.html && echo "Storybook 产物 OK"

@@ -5,6 +5,9 @@
   "description": "Alpha（奥法）— Design System (tokens + React components + Storybook)",
   "displayName": "Alpha（奥法）",
   "keywords": ["alpha", "奥法", "design-system", "design-tokens", "storybook"],
+  "engines": {
+    "node": ">=20"
+  },
   "workspaces": [
     "design-tokens",
     "packages/*"
