@@ -1,0 +1,25 @@
+// vite.config.ts
+import { defineConfig } from "file:///D:/AI/Alpha/node_modules/vite/dist/node/index.js";
+import react from "file:///D:/AI/Alpha/node_modules/@vitejs/plugin-react/dist/index.js";
+import { resolve } from "node:path";
+var __vite_injected_original_dirname = "D:\\AI\\Alpha\\packages\\react";
+var vite_config_default = defineConfig({
+  plugins: [react()],
+  build: {
+    // 构建脚本先跑 `tsc -p tsconfig.build.json` 生成 .d.ts 到 dist/，
+    // 再由 vite 产出 index.js/style.css。必须关掉默认清空，否则声明文件会被删掉。
+    emptyOutDir: false,
+    lib: {
+      entry: resolve(__vite_injected_original_dirname, "src/index.ts"),
+      formats: ["es"],
+      fileName: "index"
+    },
+    rollupOptions: {
+      external: ["react", "react-dom", "react/jsx-runtime"]
+    }
+  }
+});
+export {
+  vite_config_default as default
+};
+//# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsidml0ZS5jb25maWcudHMiXSwKICAic291cmNlc0NvbnRlbnQiOiBbImNvbnN0IF9fdml0ZV9pbmplY3RlZF9vcmlnaW5hbF9kaXJuYW1lID0gXCJEOlxcXFxBSVxcXFxBbHBoYVxcXFxwYWNrYWdlc1xcXFxyZWFjdFwiO2NvbnN0IF9fdml0ZV9pbmplY3RlZF9vcmlnaW5hbF9maWxlbmFtZSA9IFwiRDpcXFxcQUlcXFxcQWxwaGFcXFxccGFja2FnZXNcXFxccmVhY3RcXFxcdml0ZS5jb25maWcudHNcIjtjb25zdCBfX3ZpdGVfaW5qZWN0ZWRfb3JpZ2luYWxfaW1wb3J0X21ldGFfdXJsID0gXCJmaWxlOi8vL0Q6L0FJL0FscGhhL3BhY2thZ2VzL3JlYWN0L3ZpdGUuY29uZmlnLnRzXCI7aW1wb3J0IHsgZGVmaW5lQ29uZmlnIH0gZnJvbSAndml0ZSc7XG5pbXBvcnQgcmVhY3QgZnJvbSAnQHZpdGVqcy9wbHVnaW4tcmVhY3QnO1xuaW1wb3J0IHsgcmVzb2x2ZSB9IGZyb20gJ25vZGU6cGF0aCc7XG5cbmV4cG9ydCBkZWZhdWx0IGRlZmluZUNvbmZpZyh7XG4gIHBsdWdpbnM6IFtyZWFjdCgpXSxcbiAgYnVpbGQ6IHtcbiAgICAvLyBcdTY3ODRcdTVFRkFcdTgxMUFcdTY3MkNcdTUxNDhcdThERDEgYHRzYyAtcCB0c2NvbmZpZy5idWlsZC5qc29uYCBcdTc1MUZcdTYyMTAgLmQudHMgXHU1MjMwIGRpc3QvXHVGRjBDXG4gICAgLy8gXHU1MThEXHU3NTMxIHZpdGUgXHU0RUE3XHU1MUZBIGluZGV4LmpzL3N0eWxlLmNzc1x1MzAwMlx1NUZDNVx1OTg3Qlx1NTE3M1x1NjM4OVx1OUVEOFx1OEJBNFx1NkUwNVx1N0E3QVx1RkYwQ1x1NTQyNlx1NTIxOVx1NThGMFx1NjYwRVx1NjU4N1x1NEVGNlx1NEYxQVx1ODhBQlx1NTIyMFx1NjM4OVx1MzAwMlxuICAgIGVtcHR5T3V0RGlyOiBmYWxzZSxcbiAgICBsaWI6IHtcbiAgICAgIGVudHJ5OiByZXNvbHZlKF9fZGlybmFtZSwgJ3NyYy9pbmRleC50cycpLFxuICAgICAgZm9ybWF0czogWydlcyddLFxuICAgICAgZmlsZU5hbWU6ICdpbmRleCdcbiAgICB9LFxuICAgIHJvbGx1cE9wdGlvbnM6IHtcbiAgICAgIGV4dGVybmFsOiBbJ3JlYWN0JywgJ3JlYWN0LWRvbScsICdyZWFjdC9qc3gtcnVudGltZSddXG4gICAgfVxuICB9XG59KTtcbiJdLAogICJtYXBwaW5ncyI6ICI7QUFBMFEsU0FBUyxvQkFBb0I7QUFDdlMsT0FBTyxXQUFXO0FBQ2xCLFNBQVMsZUFBZTtBQUZ4QixJQUFNLG1DQUFtQztBQUl6QyxJQUFPLHNCQUFRLGFBQWE7QUFBQSxFQUMxQixTQUFTLENBQUMsTUFBTSxDQUFDO0FBQUEsRUFDakIsT0FBTztBQUFBO0FBQUE7QUFBQSxJQUdMLGFBQWE7QUFBQSxJQUNiLEtBQUs7QUFBQSxNQUNILE9BQU8sUUFBUSxrQ0FBVyxjQUFjO0FBQUEsTUFDeEMsU0FBUyxDQUFDLElBQUk7QUFBQSxNQUNkLFVBQVU7QUFBQSxJQUNaO0FBQUEsSUFDQSxlQUFlO0FBQUEsTUFDYixVQUFVLENBQUMsU0FBUyxhQUFhLG1CQUFtQjtBQUFBLElBQ3REO0FBQUEsRUFDRjtBQUNGLENBQUM7IiwKICAibmFtZXMiOiBbXQp9Cg==

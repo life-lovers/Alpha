@@ -40,6 +40,14 @@
 
 > 测试规模由 26 文件 / 143 用例增至 **28 文件 / 171 用例**。对比度脚本发现的设计问题、Pages Source 启用、npm 发包等需人工确认事项统一见 `docs/ROADMAP.md`。
 
+### 新增（2026-12-14 凌晨 · 自动化小步增量）
+
+| 分类 | 内容 |
+|---|---|
+| 测试 | 补齐 `Button` 分支用例 7 个：`iconLeft` / `iconRight` / `isIconOnly`、`variant` / `size` / `fullWidth` / `className` / `type`、`forwardRef` 与 `rest` 透传；`Button.tsx` 由 84.61% lines / 16.66% branches 提升至 **100% 全覆盖** |
+| 覆盖率 | 全库 lines/statements **93.98% → 94.37%**、branches **81.15% → 82.77%**、functions 94.23% 持平；四项阈值（85 / 85 / 85 / 75）不变 |
+| 文档 | 测试规模口径全库同步 **28 文件 / 171 → 178 用例**（README、ROADMAP、PUBLISHING、DEPLOYMENT、vitest 配置注释、2 篇 MDX、`ci.yml` 步骤名）；历史沿革条目保留原值不改 |
+
 > 以上仅为 `[Unreleased]` 段的细化条目，下方 `[0.1.0]` 候选快照及其演进阶段、修复记录等历史沿革内容保持不变。
 
 ## [0.1.0] - 2026-12-13（未发布 / Unreleased）
