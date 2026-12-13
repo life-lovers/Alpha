@@ -48,6 +48,15 @@
 | 覆盖率 | 全库 lines/statements **93.98% → 94.37%**、branches **81.15% → 82.77%**、functions 94.23% 持平；四项阈值（85 / 85 / 85 / 75）不变 |
 | 文档 | 测试规模口径全库同步 **28 文件 / 171 → 178 用例**（README、ROADMAP、PUBLISHING、DEPLOYMENT、vitest 配置注释、2 篇 MDX、`ci.yml` 步骤名）；历史沿革条目保留原值不改 |
 
+### 新增（2026-12-14 · 自动化小步增量第 2 轮）
+
+| 分类 | 内容 |
+|---|---|
+| 测试 | 补齐 `Select` 分支用例 7 个：`error` / `helperText` 与 `aria-invalid` / `aria-describedby` 关联、`variant` / `size` / `fullWidth` / `iconLeft` / `className`、`disabled`、自定义 `id` 与 `forwardRef`、`rest` 透传、空 `options`；`Select.tsx` 由 92.59% lines / 36.36% branches 提升至 **100% 全覆盖** |
+| 覆盖率 | 全库 lines/statements **94.37% → 94.76%**、branches **82.77% → 85.11%**、functions 94.23% 持平；四项阈值（85 / 85 / 85 / 75）不变 |
+| 文档 | 测试规模口径全库同步 **28 文件 / 178 → 185 用例**（README、ROADMAP、PUBLISHING、DEPLOYMENT、vitest 配置注释、2 篇 MDX、`ci.yml` 步骤名）；历史沿革条目保留原值不改 |
+| 工程 | `.gitignore` 补 `/.workbuddy/` 与 `*.timestamp-*.mjs` 两条忽略规则，避免 `git add -A` 纳入自动化内部记忆与 Vite 临时产物（不删除任何已跟踪文件） |
+
 > 以上仅为 `[Unreleased]` 段的细化条目，下方 `[0.1.0]` 候选快照及其演进阶段、修复记录等历史沿革内容保持不变。
 
 ## [0.1.0] - 2026-12-13（未发布 / Unreleased）
