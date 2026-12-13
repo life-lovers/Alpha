@@ -50,3 +50,6 @@ __pycache__/
 *.pyc
 
 .vercel
+
+# 本地部署指引（含操作说明，不入库）
+.DEPLOY_KEY_SETUP.md
