@@ -1,0 +1,94 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="文档/介绍" />
+
+# Alpha（奥法）设计系统
+
+本项目是 **Alpha（奥法）** 设计系统：以 W3C DTCG 格式的设计令牌为唯一数据源，经 Style Dictionary 编译为多平台产物，再由 React 18 + TypeScript + CSS Modules 组件库消费，最后用 Storybook 8 + Vite 输出中文文档站。组件层零硬编码色值，全部颜色取自语义令牌，支持 Light / Dark 双主题。
+
+完整流水线：
+
+```text
+Figma 令牌 → design-tokens/ → Style Dictionary → dist/css、dist/ts、dist/json、dist/scss
+Figma 组件 → packages/react/  → React + Storybook → CI → 静态文档站
+```
+
+## 包结构
+
+| 包 | 目录 | 职责 | 主要产物 |
+|---|---|---|---|
+| `@alpha/tokens` | `design-tokens/` | W3C DTCG 源文件 `design-tokens.json`、扁平文件 `tokens-flat.json`、`style-dictionary.config.js` | `dist/css/`、`dist/ts/`、`dist/json/`、`dist/scss/` |
+| `@alpha/react` | `packages/react/` | 23 个组件、Storybook 文档站、Vitest 单元测试 | `dist/index.js`、`dist/index.d.ts`、`dist/style.css` |
+| 根工作区 | 仓库根目录 | npm workspaces 统一编排脚本，Node 版本要求 `>=20` | `package.json` |
+
+`@alpha/react` 通过 workspaces 依赖 `@alpha/tokens`；组件目录为 `src/components/`，每个组件含 `X.tsx`、`X.module.css`、`X.stories.tsx` 三件套，侧边栏统一归类在「组件」下，文档页归类在「文档」下。
+
+## 安装与快速上手
+
+```bash
+npm install        # 安装全部工作区依赖（Node >= 20）
+npm run tokens     # 先编译令牌，生成 dist/
+```
+
+在应用入口导入样式与组件：
+
+```tsx
+import '@alpha/tokens/css/base.css';
+import '@alpha/tokens/css/theme-light.css';
+import '@alpha/tokens/css/theme-dark.css';
+import '@alpha/react/style.css';
+
+import { Button, Card, Input } from '@alpha/react';
+
+export function Demo() {
+  return (
+    <Card variant="outlined" padding="md">
+      <Input label="邮箱" placeholder="请输入邮箱" />
+      <Button variant="primary" size="md">提交</Button>
+    </Card>
+  );
+}
+```
+
+要点：
+
+- `base.css` 提供原始色板、间距、圆角、排版等非主题变量；两个 `theme-*.css` 提供同名的语义变量。
+- `@alpha/react` 统一从包根导出组件与类型（如 `ButtonProps`、`ButtonVariant`），无需按目录深引。
+- Storybook 的 `preview.ts` 已导入上述三个 CSS，并用 `@storybook/addon-themes` 的 `withThemeByDataAttribute` 提供工具栏主题切换。
+
+## 主题切换：data-theme
+
+语义令牌被编译为两个 CSS 文件，通过根元素上的 `data-theme` 属性切换，组件只消费无前缀的语义变量（如 `var(--button-primary-default)`）。
+
+```html
+<html data-theme="light"></html>
+```
+
+```ts
+document.documentElement.setAttribute('data-theme', 'dark');
+```
+
+| 选择器 | 生效主题 | 来源文件 |
+|---|---|---|
+| `:root` | 非主题变量，始终生效 | `base.css` |
+| `:root, [data-theme="light"]` | 默认 / light | `theme-light.css` |
+| `[data-theme="dark"]` | dark | `theme-dark.css` |
+
+Storybook 配置：`themes: { light: 'light', dark: 'dark' }`、`defaultTheme: 'light'`、`attributeName: 'data-theme'`，在工具栏切换即可实时预览两套主题。
+
+## 开发与构建命令
+
+| 命令 | 实际执行 | 说明 |
+|---|---|---|
+| `npm install` | 根工作区安装 | lockfile 在 CI 中用 `npm ci` |
+| `npm run tokens` | `npm run build --workspace @alpha/tokens` | 即 `style-dictionary build --config ./style-dictionary.config.js` |
+| `npm run storybook` | `storybook dev -p 6006` | 本地文档站 `http://localhost:6006` |
+| `npm run build-storybook` | `npm run tokens` + `storybook build -o storybook-static` | 输出到 `packages/react/storybook-static/`，Vercel 用同一命令部署 |
+| `npm run build` | `npm run tokens` + `npm run build --workspace @alpha/react` | 先清空 `dist`，再 `tsc -p tsconfig.build.json` 与 `vite build` |
+| `npm run test` | `vitest` | watch 模式 |
+| `npm run test:run` | `vitest run` | 单次运行，CI 使用 |
+| `npm run lint --workspace @alpha/react` | `tsc --noEmit` | TypeScript 类型检查 |
+| `node scripts/verify-package.mjs` | 校验脚本 | 校验声明、运行时导出、类型断链与样式 |
+| `npm run verify` | 组合校验 | 一次跑完令牌审计、组件审计与包可消费性验证 |
+
+当前状态：23 个组件、26 个测试文件、143 个用例，另有 4 篇中文文档页（介绍 / 设计令牌 / 无障碍 / 组件总览）。CI 校验链包含 `npm ci`、编译令牌、令牌包入口可消费性、单元测试、类型检查、组件库构建与包校验、令牌与组件一致性审计、Storybook 构建，以 `.github/workflows/ci.yml` 为准。

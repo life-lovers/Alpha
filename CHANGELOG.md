@@ -6,7 +6,30 @@
 
 ## [Unreleased]
 
-- 暂无额外待发布条目；当前全部变更归集于下方 `[0.1.0]` 候选快照。
+### 新增
+
+| 分类 | 本轮细化内容 |
+|---|---|
+| 令牌 | 补齐 6 个 `elevation` 语义令牌（light / dark），消除组件 CSS 中的硬编码色值；Style Dictionary 配置补 `dist/ts/tokens.js` 入口（`javascript/es6` 格式） |
+| 组件 | `Modal` 实现 WAI-ARIA dialog 焦点管理：打开时初始聚焦（优先首个可聚焦元素，否则面板 `tabIndex=-1`）、`Tab` / `Shift+Tab` 焦点陷阱循环、关闭 / 卸载恢复打开前焦点、`Escape` 与遮罩关闭、`body` 滚动锁定与恢复 |
+| 测试 | 新增 42 个 a11y 键盘 / ARIA / 受控用例，`Modal` 另增补 13 个用例；总数由 88 增至 **143 个用例**、共 **26 个测试文件** |
+| 文档 | 4 篇中文 MDX 文档（`01-Introduction`、`02-Tokens`、`03-Accessibility`、`04-Components`）；新增 `CONTRIBUTING.md` 与 `docs/ACCESSIBILITY.md`，并同步修订 `docs/PUBLISHING.md`、`README.md` |
+| 工程 | 新增 `scripts/verify-tokens.mjs`、`scripts/verify-components.mjs` 两个零第三方依赖、全程只读的审计脚本，覆盖令牌一致性、组件清单完整性与上游命名 / 葡语特征词残留 |
+
+### 修复
+
+| 分类 | 本轮细化内容 |
+|---|---|
+| 语言 | 葡语描述汉化：令牌源与产物的描述文本、`.storybook/preview.ts` 第 4 行注释改为纯中文；5 个 stories 的葡语导出名统一改为英文 `AllVariants` |
+| 文档 | 修正因并行开发过时的表述：`docs/ACCESSIBILITY.md` 的 `Modal` 焦点契约与检查清单、`docs/PUBLISHING.md` 与 `README.md` 的 CI 步数与测试数字 |
+
+### 变更
+
+| 分类 | 本轮细化内容 |
+|---|---|
+| 文档 | `README.md` 与 `docs/PUBLISHING.md` 的 CI 表述统一为「CI 校验链（见 `.github/workflows/ci.yml`）」，不再写死步数；测试规模更新为 26 个测试文件 / 143 个用例 |
+
+> 以上仅为 `[Unreleased]` 段的本轮细化条目，下方 `[0.1.0]` 候选快照及其演进阶段、修复记录等历史沿革内容保持不变。
 
 ## [0.1.0] - 2026-12-13（未发布 / Unreleased）
 

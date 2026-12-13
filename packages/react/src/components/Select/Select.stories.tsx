@@ -81,7 +81,7 @@ export const FullWidth: Story = {
 
 const sizes = ['sm', 'md', 'lg'] as const;
 
-export const TodasAsVariantes: Story = {
+export const AllVariants: Story = {
   parameters: {
     layout: 'padded',
     docs: {

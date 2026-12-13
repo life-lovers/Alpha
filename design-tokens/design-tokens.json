@@ -3,17 +3,17 @@
   "$metadata": {
     "name": "Alpha - Banco do Brasil",
     "version": "1.0.0",
-    "description": "Design tokens do Design System Alpha. Formato W3C Design Tokens Community Group (DTCG).",
+    "description": "Alpha 设计系统的设计令牌，采用 W3C Design Tokens Community Group (DTCG) 格式。",
     "source": "https://www.figma.com/design/aFwjZ4z4swHMj7lhhttaVW/Alpha---Guia-de-Estilos",
     "exportedAt": "2026-04-24",
     "frameworks": {
-      "react": "Consumir via Style Dictionary ou style-dictionary-utils para gerar CSS/TS/JS",
-      "angular": "Consumir via Style Dictionary para gerar SCSS/CSS variables"
+      "react": "通过 Style Dictionary 或 style-dictionary-utils 消费，生成 CSS/TS/JS",
+      "angular": "通过 Style Dictionary 消费，生成 SCSS/CSS variables"
     }
   },
 
   "color": {
-    "$description": "Paletas primitivas (primitive/raw). Não usar diretamente em componentes — preferir tokens semânticos.",
+    "$description": "原始色板（primitive/raw）。不要在组件中直接使用 —— 应优先使用语义 token。",
 
     "raw": {
       "white": { "$value": "#ffffff", "$type": "color" },
@@ -35,7 +35,7 @@
     },
 
     "brand-blue": {
-      "$description": "Azul matriz da marca Brand Blue (Banco do Brasil).",
+      "$description": "Brand Blue 品牌主蓝色阶（Banco do Brasil）。",
       "50":  { "$value": "#ecf3ff", "$type": "color" },
       "100": { "$value": "#dde9ff", "$type": "color" },
       "200": { "$value": "#c2d6ff", "$type": "color" },
@@ -50,7 +50,7 @@
     },
 
     "brand-yellow": {
-      "$description": "Amarelo matriz da marca Brand Yellow (Banco do Brasil).",
+      "$description": "Brand Yellow 品牌主黄色阶（Banco do Brasil）。",
       "50":  { "$value": "#fcfee8", "$type": "color" },
       "100": { "$value": "#fafec3", "$type": "color" },
       "200": { "$value": "#fafe8a", "$type": "color" },
@@ -150,7 +150,7 @@
   },
 
   "semantic": {
-    "$description": "Tokens semânticos (aliases) — USAR esses em componentes, nunca as cores primitivas.",
+    "$description": "语义 token（aliases）—— 组件中应使用这些，绝不使用原始色值。",
 
     "light": {
       "background": {
@@ -343,11 +343,20 @@
           "disabled": { "$value": "{color.neutral.200}",      "$type": "color" },
           "selected": { "$value": "{color.brand-yellow.600}", "$type": "color" }
         }
+      },
+
+      "elevation": {
+        "scrim":          { "$value": "rgba(9, 9, 11, 0.56)", "$description": "模态框、抽屉等浮层背后的遮罩色，避免组件硬编码半透明黑。" },
+        "shadow-sm":      { "$value": "0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08)", "$description": "小号投影，用于轻微抬升的表面（卡片、下拉菜单）。" },
+        "shadow-md":      { "$value": "0 4px 12px rgba(0, 0, 0, 0.15)", "$description": "中号投影，用于常规浮层与弹出面板。" },
+        "shadow-lg":      { "$value": "0 8px 24px rgba(9, 9, 11, 0.14), 0 2px 8px rgba(9, 9, 11, 0.08)", "$description": "大号投影，用于模态框等高层级容器。" },
+        "shadow-toast":   { "$value": "0 2px 8px rgba(0, 0, 0, 0.12)", "$description": "Toast 提示条的专用投影。" },
+        "shadow-tooltip": { "$value": "0 4px 12px rgba(9, 9, 11, 0.14)", "$description": "Tooltip 气泡的专用投影。" }
       }
     },
 
     "dark": {
-      "$description": "Tokens semânticos para tema escuro (Dark theme). Mesmos nomes do tema light — referência ao mesmo token semântico substitui o valor.",
+      "$description": "暗色主题（Dark theme）的语义 token。名称与 light 主题完全一致 —— 引用同一个语义 token 即可替换取值。",
 
       "background": {
         "default":      { "$value": "{color.neutral.950}",  "$type": "color" },
@@ -478,7 +487,7 @@
       },
 
       "button": {
-        "$description": "Espelha semantic.light.button para o tema escuro — gap não exportado pelo Figma; valores derivados do mesmo critério de container.primary/secondary no dark.",
+        "$description": "暗色主题下对齐 semantic.light.button —— Figma 未导出该缺口；取值按 dark 中 container.primary/secondary 的同一标准推导。",
         "primary": {
           "default":  { "$value": "{color.brand-blue.400}", "$type": "color" },
           "hover":    { "$value": "{color.brand-blue.300}", "$type": "color" },
@@ -519,7 +528,7 @@
       },
 
       "menu": {
-        "$description": "Espelha semantic.light.menu para o tema escuro.",
+        "$description": "暗色主题下对齐 semantic.light.menu。",
         "neutral": {
           "default":  { "$value": "{color.neutral.900}",    "$type": "color" },
           "hover":    { "$value": "{color.neutral.800}",    "$type": "color" },
@@ -541,18 +550,27 @@
           "disabled": { "$value": "{color.neutral.700}",      "$type": "color" },
           "selected": { "$value": "{color.brand-yellow.100}", "$type": "color" }
         }
+      },
+
+      "elevation": {
+        "scrim":          { "$value": "rgba(9, 9, 11, 0.56)", "$description": "暗色主题沿用同一遮罩色，与 light 保持一致，避免组件硬编码半透明黑。" },
+        "shadow-sm":      { "$value": "0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08)", "$description": "暗色主题沿用同一小号投影，用于轻微抬升的表面。" },
+        "shadow-md":      { "$value": "0 4px 12px rgba(0, 0, 0, 0.15)", "$description": "暗色主题沿用同一中号投影，用于常规浮层与弹出面板。" },
+        "shadow-lg":      { "$value": "0 8px 24px rgba(9, 9, 11, 0.14), 0 2px 8px rgba(9, 9, 11, 0.08)", "$description": "暗色主题沿用同一大号投影，用于模态框等高层级容器。" },
+        "shadow-toast":   { "$value": "0 2px 8px rgba(0, 0, 0, 0.12)", "$description": "暗色主题沿用同一投影，用于 Toast 提示条。" },
+        "shadow-tooltip": { "$value": "0 4px 12px rgba(9, 9, 11, 0.14)", "$description": "暗色主题沿用同一投影，用于 Tooltip 气泡。" }
       }
     }
   },
 
   "typography": {
-    "$description": "Tokens tipográficos — famílias, pesos, escalas e composites.",
+    "$description": "排版 token —— 字体族、font-weight、字阶与复合值。",
 
     "font-family": {
       "textos":  { "$value": "BancoDoBrasil Textos",  "$type": "fontFamily",
-                   "$description": "Fonte para textos corridos, labels, captions, paragraphs." },
+                   "$description": "用于正文、label、caption、paragraph 的字体。" },
       "titulos": { "$value": "BancoDoBrasil Titulos", "$type": "fontFamily",
-                   "$description": "Fonte exclusiva para títulos (Display, Title)." }
+                   "$description": "仅用于标题（Display、Title）的字体。" }
     },
 
     "font-weight": {
@@ -595,7 +613,7 @@
     },
 
     "typescale": {
-      "$description": "Composites prontos (Figma Text Styles). Cada entrada combina family + weight + size + line-height + letter-spacing.",
+      "$description": "可直接使用的复合值（Figma Text Styles）。每一项组合了 family + font-weight + size + line-height + letter-spacing。",
 
       "display": {
         "large": {
@@ -765,7 +783,7 @@
   },
 
   "spacing": {
-    "$description": "Escala de espaçamento (margin, padding, gap). Base 8px.",
+    "$description": "间距色阶（margin、padding、gap），基准 8px。",
     "none": { "$value": "0",     "$type": "dimension" },
     "2xs":  { "$value": "4px",   "$type": "dimension" },
     "xs":   { "$value": "8px",   "$type": "dimension" },
@@ -782,7 +800,7 @@
   },
 
   "border-radius": {
-    "$description": "Escala de border-radius.",
+    "$description": "border-radius 色阶。",
     "none": { "$value": "0",     "$type": "dimension" },
     "xs":   { "$value": "2px",   "$type": "dimension" },
     "sm":   { "$value": "4px",   "$type": "dimension" },
@@ -801,7 +819,7 @@
   },
 
   "size": {
-    "$description": "Tamanhos fixos para ícones, avatares, etc.",
+    "$description": "图标、头像等使用的固定尺寸。",
     "16":  { "$value": "16px",  "$type": "dimension" },
     "20":  { "$value": "20px",  "$type": "dimension" },
     "24":  { "$value": "24px",  "$type": "dimension" },

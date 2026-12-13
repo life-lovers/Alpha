@@ -10,11 +10,16 @@
  *                               前缀，挂在 :root, [data-theme="light"]
  *   dist/css/theme-dark.css   → semantic.dark.*，去掉 "semantic-dark-"
  *                               前缀，挂在 [data-theme="dark"]
- *   dist/css/tokens.css       → 汇总入口，导入上述三个文件
  *
+ * 三个 CSS 文件互不依赖，需按 base → theme-light → theme-dark 顺序分别引入；
+ * 不生成 dist/css/tokens.css 汇总入口。
+ *
+ *   dist/ts/tokens.js         → ES Module 默认导出对象（package.json 的
+ *                               main / exports["."].default 指向此处）
  *   dist/ts/tokens.ts         → 带类型的 JS 对象（全部 token）
  *   dist/ts/tokens.d.ts       → TypeScript 类型声明
- *   dist/json/tokens.json     → 已解析值的扁平 JSON
+ *   dist/scss/_tokens.scss、dist/scss/_tokens-map.scss → SCSS 变量与深层 map
+ *   dist/json/tokens.json、dist/json/tokens-nested.json → 已解析值的扁平/嵌套 JSON
  *
  * 规则：组件消费 var(--button-primary-default)，绝不消费
  * var(--color-brand-blue-600)。主题切换通过
@@ -114,6 +119,7 @@ export default {
       buildPath: './dist/ts/',
       files: [
         { destination: 'tokens.ts',   format: 'javascript/es6' },
+        { destination: 'tokens.js',   format: 'javascript/es6' },
         { destination: 'tokens.d.ts', format: 'typescript/es6-declarations' }
       ]
     },

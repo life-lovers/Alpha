@@ -2,7 +2,7 @@
  * Popover — Alpha（奥法）设计系统
  *
  * 相对定位包裹层 + 绝对定位面板（不使用 portal，保持简单）。
- * 颜色只引用语义 token；阴影使用中性 rgba。
+ * 颜色只引用语义 token；投影使用 --elevation-shadow-lg 令牌。
  */
 
 .root {
@@ -38,9 +38,7 @@
   border-radius: var(--border-radius-md);
   background-color: var(--background-default);
   color: var(--text-default);
-  box-shadow:
-    0 8px 24px rgba(9, 9, 11, 0.14),
-    0 2px 8px rgba(9, 9, 11, 0.08);
+  box-shadow: var(--elevation-shadow-lg);
   font-family: var(--typography-font-family-titulos), 'Inter', system-ui, -apple-system, sans-serif;
   font-size: var(--typography-font-size-sm);
   line-height: var(--typography-line-height-24);

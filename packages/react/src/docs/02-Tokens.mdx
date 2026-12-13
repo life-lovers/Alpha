@@ -1,0 +1,134 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="文档/设计令牌" />
+
+# 设计令牌
+
+`@alpha/tokens` 是全项目的唯一数据源：源文件 `design-tokens/design-tokens.json` 采用 **W3C DTCG** 格式，由 Style Dictionary 编译成 CSS、TS、JSON、SCSS 四类产物，React 组件只消费编译后的 CSS 变量。
+
+## DTCG 源结构
+
+| 字段 | 含义 |
+|---|---|
+| `$schema` / `$metadata` | 格式声明与来源、版本、导出时间等元信息 |
+| `$value` | 令牌值，可为色值、尺寸、字符串或引用 |
+| `$type` | 令牌类型，如 `color` |
+| `{token.path}` | 引用语法，例如 `{color.neutral.950}`，编译时由 Style Dictionary 解析 |
+
+语义层通过引用指向原始层，示例（出自 `design-tokens.json`）：
+
+```json
+"semantic": {
+  "light": {
+    "background": { "default": { "$value": "{color.raw.white}", "$type": "color" } },
+    "text": { "default": { "$value": "{color.neutral.950}", "$type": "color" } }
+  }
+}
+```
+
+`tokens-flat.json` 是「值已解析」的扁平 JSON，适合无需构建步骤时直接导入；`design-tokens.json` 是推荐的编译输入。
+
+## primitive / semantic 分层
+
+| 层级 | 路径 | 内容 | 组件可否直接使用 |
+|---|---|---|---|
+| 原始层（primitive） | `color` | 色板 `neutral`、`brand-blue`、`brand-yellow`、`blue`、`cyan`、`green`、`amber`、`red`、`purple`、`raw`，多为 50–950 色阶 | 禁止 |
+| 原始层 | `typography`、`spacing`、`border-radius`、`border-width`、`size` | 字体族 / 字重 / 字号 / 行高 / 字距 / typescale 复合值、8px 基准间距、圆角、边框宽度、固定尺寸 | 可直接用（非颜色） |
+| 语义层（semantic） | `semantic.light` | `text`、`icon`、`border`、`background`、`container`、`button`、`link`、`menu` | 是 |
+| 语义层 | `semantic.dark` | 与 light **完全相同的 API** | 是 |
+
+**黄金法则：组件始终消费语义令牌，绝不使用原始色值。** 例如用 `var(--button-primary-default)`，不用 `var(--color-brand-blue-600)`。语义状态包含 `default`、`hover`、`pressed`、`disabled`、`selected`、`soft`、`tint`。
+
+## 两个主题 CSS
+
+`style-dictionary.config.js` 注册了自定义格式 `css/themed-variables`，按 `token.path` 过滤令牌，并支持指定选择器与去掉前缀：
+
+| 产物 | 过滤条件 | 选择器 | 前缀处理 |
+|---|---|---|---|
+| `dist/css/base.css` | `notSemantic`（首段不是 `semantic`） | `:root` | 无 |
+| `dist/css/theme-light.css` | `lightSemantic` | `:root, [data-theme="light"]` | 去掉 `semantic-light-` |
+| `dist/css/theme-dark.css` | `darkSemantic` | `[data-theme="dark"]` | 去掉 `semantic-dark-` |
+
+因此两个主题文件暴露**同名变量**，切换 `data-theme` 即换值，组件 CSS 无需任何改动。自定义格式只输出字符串 / 数字值，排版复合值（typescale）会被跳过，需通过 `dist/ts/tokens.ts` 消费。`preview.ts` 直接导入这三个 CSS 文件（配置注释中提到的汇总入口 `tokens.css` 并未由当前配置生成）。
+
+## Style Dictionary 编译产物
+
+| 平台 | 产物 | 格式 |
+|---|---|---|
+| CSS | `dist/css/base.css`、`dist/css/theme-light.css`、`dist/css/theme-dark.css` | `css/themed-variables` |
+| TS | `dist/ts/tokens.ts`、`dist/ts/tokens.d.ts` | `javascript/es6`、`typescript/es6-declarations` |
+| JSON | `dist/json/tokens.json`、`dist/json/tokens-nested.json` | `json/flat`、`json/nested` |
+| SCSS | `dist/scss/_tokens.scss`、`dist/scss/_tokens-map.scss` | `scss/variables`、`scss/map-deep` |
+
+包导出（`design-tokens/package.json`）允许直接导入：`@alpha/tokens/css/base.css`、`@alpha/tokens/css/theme-light.css`、`@alpha/tokens/css/theme-dark.css`、`@alpha/tokens/tokens.json`、`@alpha/tokens/tokens-flat.json`。编译命令为 `npm run tokens`。
+
+## 组件中如何用 var(--xxx)
+
+组件样式写在 `X.module.css` 中，颜色、圆角、字体均取变量；状态色由伪类切换（如 `hover`、`disabled`、`focus-visible`）。
+
+```css
+/* Button.module.css 的真实写法 */
+.button {
+  border-radius: var(--border-radius-pill);
+  font-weight: var(--typography-font-weight-medium);
+  outline: none;
+}
+
+.variant-primary {
+  background-color: var(--button-primary-default);
+  color: var(--text-inverted-default);
+}
+
+.variant-primary:hover { background-color: var(--button-primary-hover); }
+
+.button:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--container-neutral-base-default),
+    0 0 0 4px var(--border-accent);
+}
+```
+
+```css
+/* Input.module.css 的真实写法 */
+.input {
+  border-radius: var(--border-radius-md);
+  background-color: var(--background-default);
+  color: var(--text-default);
+}
+```
+
+在 TS 侧需要静态值时，可导入 `dist/ts/tokens.ts` 的具名常量（如 `ColorNeutral950`）；需要运行时主题切换时，必须使用 CSS 变量。
+
+## 真实变量清单（摘自 theme-light.css）
+
+| 变量 | Light 取值 | 用途 |
+|---|---|---|
+| `--background-default` | `#ffffff` | 页面 / 输入默认底色 |
+| `--background-soft-default` | `#fafafa` | 柔和底色 |
+| `--background-hard-default` | `#f4f4f5` | 硬底色 |
+| `--text-default` | `#09090b` | 主文本 |
+| `--text-muted` | `#3f3f46` | 次级文本 |
+| `--text-placeholder` | `#71717b` | 占位文本 |
+| `--text-disabled` | `#d4d4d8` | 禁用文本 |
+| `--icon-default` | `#18181b` | 默认图标 |
+| `--border-default` | `#9f9fa9` | 默认边框 |
+| `--border-primary` | `#3640f5` | 主色边框 |
+| `--border-critical` | `#c80d19` | 错误边框 |
+| `--container-primary-default` | `#3640f5` | 主色容器 |
+| `--button-primary-default` | `#3640f5` | 主按钮默认态 |
+| `--button-primary-hover` | `#2a30d8` | 主按钮悬停态 |
+| `--button-primary-disabled` | `#e4e4e7` | 主按钮禁用态 |
+| `--button-critical-default` | `#ed1522` | 危险按钮默认态 |
+| `--link-default` | `#3640f5` | 默认链接 |
+| `--menu-neutral-selected` | `#dde9ff` | 菜单选中态 |
+
+`theme-dark.css` 提供同名变量的不同取值；light 与 dark 的语义变量一一对应。
+
+## 新增令牌流程
+
+1. 在 `design-tokens/design-tokens.json` 中补齐原始层色值（如需新色阶），并**同时**在 `semantic.light` 与 `semantic.dark` 下以相同路径新增语义令牌，用 `$value` 加 `{token.path}` 引用原始色值并标注 `$type`。
+2. 若使用扁平文件，同步更新 `tokens-flat.json`。
+3. 运行 `npm run tokens`（底层为 `style-dictionary build --config ./style-dictionary.config.js`）重新生成 `dist/`；配置会自动把语义令牌分配到对应主题 CSS 并去掉 `semantic-light-` / `semantic-dark-` 前缀。
+4. 在组件 `X.module.css` 中用 `var(--新语义变量名)` 消费，禁止写死色值；必要时在 `X.stories.tsx` 增加对应状态的 story。
+5. 用 Storybook 工具栏在 light / dark 双主题下核对效果，再执行 `npm run test:run` 与 `npm run build`。
+6. 提交后 CI 会重新编译主题并运行类型检查、测试与文档站构建。

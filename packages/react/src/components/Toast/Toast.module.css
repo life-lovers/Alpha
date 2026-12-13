@@ -19,7 +19,7 @@
   font-family: var(--typography-font-family-textos), 'Inter', system-ui, -apple-system, sans-serif;
   font-size: var(--typography-font-size-sm);
   line-height: var(--typography-line-height-20);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--elevation-shadow-toast);
 }
 
 /* 留出右上角关闭按钮的位置，避免正文与按钮重叠。 */

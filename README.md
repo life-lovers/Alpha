@@ -26,7 +26,7 @@ Figma 组件         ──────────────────► p
 ├── packages/
 │   └── react/             @alpha/react — 组件 + Storybook + 单元测试
 │       ├── src/components/   23 个组件
-│       ├── src/__tests__/    23 个测试文件 / 88 用例
+│       ├── src/__tests__/    26 个测试文件 / 143 用例
 │       ├── src/test/         Vitest 初始化
 │       └── .storybook/
 │
@@ -71,7 +71,7 @@ npm run test             # watch 模式
 npm run test:run         # 单次运行（CI 使用）
 ```
 
-当前状态：**23 个测试文件，88 个用例全部通过**。
+当前状态：**26 个测试文件，143 个用例全部通过**。
 
 > 说明：受运行环境限制，Vitest 配置将转译缓存重定向到项目内并采用单 worker 串行，
 > 以规避系统临时目录权限（EPERM）问题；CI 环境同样适用。
@@ -88,14 +88,16 @@ npm run test:run         # 单次运行（CI 使用）
 
 ## CI
 
-`.github/workflows/ci.yml` 在每次 push / PR 到 `main` 时依次执行：
+CI 校验链（见 `.github/workflows/ci.yml`）在每次 push / PR 到 `main` 时运行：
 
-1. `npm ci` 严格按 lockfile 安装
-2. 编译设计令牌
-3. 运行 88 个单元测试
-4. TypeScript 类型检查（`--noEmit`）
-5. 构建 `@alpha/react` 组件库并用 `verify-package.mjs` 校验包可消费性
-6. 构建 Storybook 并校验产物
+| 校验 | 命令 / 动作 |
+|---|---|
+| 依赖 | `npm ci` 严格按 lockfile 安装 |
+| 令牌 | 编译设计令牌 |
+| 测试 | 运行单元测试（143 个用例） |
+| 类型 | TypeScript 类型检查（`--noEmit`） |
+| 构建与验包 | 构建 `@alpha/react` 组件库并用 `verify-package.mjs` 校验包可消费性 |
+| 文档站 | 构建 Storybook 并校验产物 |
 
 ## 部署
 
@@ -106,3 +108,57 @@ Storybook 被构建为静态站点输出到 `packages/react/storybook-static/`�
 - **产物目录**：`packages/react/storybook-static`
 
 在 Vercel 导入本仓库即可自动部署（Framework 选「Other / 无」），字体资源设置了长期缓存头。
+
+## 设计令牌与主题
+
+语义 token 由 `design-tokens/design-tokens.json`（W3C DTCG 源）经 Style Dictionary 编译，产物落在 `design-tokens/dist/`（css / scss / ts / json）。
+
+```bash
+npm run tokens   # = npm run build --workspace @alpha/tokens，编译生成 dist/
+```
+
+| `@alpha/tokens` 的 CSS 子路径 | 选择器 | 内容 |
+|---|---|---|
+| `@alpha/tokens/css/base.css` | `:root` | 原始色板、spacing、border-radius、border-width、size、typography |
+| `@alpha/tokens/css/theme-light.css` | `:root, [data-theme="light"]` | 语义变量（light），`semantic-light-` 前缀被剥离 |
+| `@alpha/tokens/css/theme-dark.css` | `[data-theme="dark"]` | 语义变量（dark），`semantic-dark-` 前缀被剥离 |
+
+主题切换只需改 `data-theme` 属性，无需改组件代码：
+
+```html
+<html data-theme="light">  <!-- 或 "dark" -->
+```
+
+```ts
+document.documentElement.setAttribute('data-theme', 'dark');
+```
+
+**结论**：组件样式（`var(--...)` 引用方）与令牌 CSS（定义方）是「引用方 / 定义方」关系，两者都要引入，否则语义变量无值；`.storybook/preview.ts` 正是同时引入三个令牌 CSS 与 `preview.css`，并由 `withThemeByDataAttribute` 提供 `light` / `dark` 切换器。组件只消费语义变量（如 `var(--button-primary-default)`），绝不直接使用原始色值。
+
+## 无障碍
+
+所有组件优先使用原生语义元素，补齐中文可访问名称、`role` 与 `aria-*` 状态；装饰性图标用 `aria-hidden="true"`；焦点环统一 `:focus-visible`；`Tabs` 用方向键与 roving tabindex，`Popover` / `Modal` 支持 `Escape` 关闭，`Modal` 另实现焦点陷阱与关闭后焦点归还；`Spinner` / `Skeleton` 在 `prefers-reduced-motion: reduce` 下停止循环动画。
+
+> 设计原则、键盘交互矩阵、ARIA 契约表、`Modal` 焦点管理、对比度与暗色主题、a11y 测试运行方式及新组件检查清单，详见 **[`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md)**。
+
+## 质量校验
+
+以下命令均取自仓库现存配置；CI 校验链以 `.github/workflows/ci.yml` 为准（见 ci.yml）。
+
+| 命令 | 作用 |
+|---|---|
+| `npm run test:run` | 单元测试单次运行（Vitest，含 role / aria / 键盘用例） |
+| `npx tsc --noEmit -p packages/react/tsconfig.json` | TypeScript 类型检查（等价包内 `lint`: `tsc --noEmit`） |
+| `npm run build` | 编译令牌 + 构建 `@alpha/react`（`dist/index.js`、`index.d.ts`、`style.css`） |
+| `node scripts/verify-package.mjs` | 包可消费性验证：声明指向、核心产物、运行时导出、`index.d.ts` 相对路径、样式子路径 |
+| `node scripts/verify-tokens.mjs` | 设计令牌一致性校验 |
+| `npm run verify` | 组合校验：令牌一致性 + 组件一致性 + 包可消费性 |
+| `node scripts/verify-tokens.mjs` | 令牌一致性单项校验 |
+| `node scripts/verify-components.mjs` | 组件一致性单项校验 |
+| `npm run build-storybook` | 构建静态文档站到 `packages/react/storybook-static/` |
+
+`verify-package.mjs` 为纯 Node.js ESM、零第三方依赖、全程只读，校验声明 / 产物 / 运行时导出 / 类型断链 / 样式子路径，退出码 `0` 全通过 / `1` 有失败；`verify-tokens.mjs` 与 `verify-components.mjs` 为本次交付新增的只读审计脚本，命令以上表为准。发布前检查清单见 [`docs/PUBLISHING.md`](docs/PUBLISHING.md)。
+
+## 贡献
+
+新增组件、代码约定、Conventional Commits 提交规范、分支 / PR 流程与发布流程，详见 **[`CONTRIBUTING.md`](CONTRIBUTING.md)**。简要流程：`X.tsx` / `X.module.css` / `X.stories.tsx` 三件套 → `src/index.ts` 导出组件与类型 → stories 中文 title → 测试 → 跑类型检查 / 测试 / 审计脚本 → 规范提交，CI 校验链见 ci.yml。

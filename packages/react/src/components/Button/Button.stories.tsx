@@ -113,7 +113,7 @@ const variants = [
 ] as const;
 const sizes = ['sm', 'md', 'lg'] as const;
 
-export const TodasAsVariantes: Story = {
+export const AllVariants: Story = {
   parameters: {
     layout: 'padded',
     docs: {

@@ -1,9 +1,9 @@
 /*
  * Card — Alpha (Design System)
  *
- * 内容容器，提供 3 种变体。立体感通过 var(--container-neutral-*) + 
- * 中性阴影模拟（token 中没有专门的 shadow，所以用中性 rgba —— 
- * 因为阴影很轻微，在明暗主题下都协调）。其余颜色全部来自语义 token。
+ * 内容容器，提供 3 种变体。立体感通过 var(--container-neutral-*) 与
+ * semantic elevation 令牌（--elevation-shadow-*）实现：明暗主题各有一套
+ * 同名定义，组件内不硬编码任何色值。其余颜色全部来自语义 token。
  */
 
 .card {
@@ -24,7 +24,7 @@
 
 .variant-elevated {
   background-color: var(--container-neutral-raised-default);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--elevation-shadow-sm);
 }
 
 .variant-filled {
@@ -39,7 +39,7 @@
   background-color: var(--container-neutral-base-hover);
 }
 .variant-elevated.interactive:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--elevation-shadow-md);
   transform: translateY(-1px);
 }
 .interactive:focus-visible {

@@ -1,7 +1,7 @@
 # Alpha — Design Tokens
 
 **Alpha** 设计系统（Banco do Brasil）的设计令牌，直接从 Figma 导出为结构化格式。
-是 **React** 与 **Angular** 的唯一数据源（single source of truth）。
+是 **React** 与 **Angular** 的唯一数据源。
 
 ## 📁 文件
 
@@ -19,8 +19,8 @@
 ```
 color            → 原始色板（neutral, blue, red, purple, amber, cyan, green, brand-blue, brand-yellow）
                    [50–950 色阶] — 切勿在组件中直接使用
-semantic.light   → light 语义 token（text, icon, border, background, container, button, link, menu）
-semantic.dark   → dark 语义 token（与 light 相同的 API）
+semantic.light   → light 语义 token（text, icon, border, background, container, button, link, menu, elevation）
+semantic.dark   → dark 语义 token（与 light 相同的 API，含 elevation）
 typography       → font-family, font-weight, font-size, line-height, letter-spacing, typescale（复合值）
 spacing          → none/2xs..7xl 色阶（基准 8px）
 border-radius    → none/xs..2xl/pill
@@ -45,31 +45,19 @@ size             → 固定尺寸（图标、头像）
 
 ### 方案 A：Style Dictionary（推荐）
 
+本目录已提供 `style-dictionary.config.js`，在 `design-tokens/` 下构建：
+
 ```bash
-npm i -D style-dictionary
+npm run build
+# 等价命令：npx style-dictionary build --config ./style-dictionary.config.js
 ```
 
-`style-dictionary.config.js`：
-```js
-export default {
-  source: ['design-tokens.json'],
-  platforms: {
-    css: {
-      transformGroup: 'css',
-      buildPath: 'src/styles/',
-      files: [{ destination: 'tokens.css', format: 'css/variables' }]
-    },
-    ts: {
-      transformGroup: 'js',
-      buildPath: 'src/tokens/',
-      files: [
-        { destination: 'tokens.ts', format: 'javascript/es6' },
-        { destination: 'tokens.d.ts', format: 'typescript/es6-declarations' }
-      ]
-    }
-  }
-};
-```
+真实产物：`dist/css/base.css`、`dist/css/theme-light.css`、`dist/css/theme-dark.css`、
+`dist/scss/_tokens.scss` 与 `dist/scss/_tokens-map.scss`、
+`dist/ts/tokens.js`（同时生成 `tokens.ts`、`tokens.d.ts`）、
+`dist/json/tokens.json` 与 `dist/json/tokens-nested.json`。
+三个 CSS 文件互不依赖，需按 base → theme-light → theme-dark 顺序分别引入，
+**不生成 `dist/css/tokens.css` 汇总入口**。
 
 使用：
 ```tsx
@@ -82,8 +70,8 @@ export const Card = () => (
 
 或通过 CSS vars（动态主题）：
 ```tsx
-// styles/tokens.css 已在 _app.tsx/main.tsx 中导入
-<div style={{ color: 'var(--semantic-light-text-default)' }} />
+// base.css、theme-light.css、theme-dark.css 已在 _app.tsx/main.tsx 中依次导入
+<div style={{ color: 'var(--text-default)' }} />
 ```
 
 ### 方案 B：直接消费（无需构建步骤）
@@ -142,42 +130,23 @@ export type Theme = typeof lightTheme;
 
 ### 方案 A：Style Dictionary（推荐）
 
-`style-dictionary.config.js`：
-```js
-export default {
-  source: ['design-tokens.json'],
-  platforms: {
-    scss: {
-      transformGroup: 'scss',
-      buildPath: 'src/styles/',
-      files: [
-        { destination: '_tokens.scss',    format: 'scss/variables' },
-        { destination: '_tokens-map.scss',format: 'scss/map-deep' }
-      ]
-    },
-    css: {
-      transformGroup: 'css',
-      buildPath: 'src/styles/',
-      files: [{ destination: 'tokens.css', format: 'css/variables' }]
-    }
-  }
-};
-```
+在 `design-tokens/` 下运行 `npm run build`（即 `npx style-dictionary build --config ./style-dictionary.config.js`），
+会生成 SCSS 与主题 CSS 产物，可直接从 `@alpha/tokens` 引入：
 
 在 `styles.scss` 中：
 ```scss
-@import 'styles/tokens';   // SCSS 变量（$color-neutral-50, …）
-@import 'styles/tokens.css'; // 用于动态主题的 CSS vars
+@import 'styles/tokens';  // 由 dist/scss/_tokens.scss 复制得到，SCSS 变量（$color-neutral-50, …）
+// 动态主题的 CSS vars 需单独引入 dist/css/base.css、theme-light.css、theme-dark.css
 ```
 
 使用：
 ```scss
-// meu-componente.component.scss
+// card.component.scss
 .card {
   color:         $semantic-light-text-default;
   padding:       $spacing-sm;
   border-radius: $border-radius-lg;
-  background:    var(--semantic-light-background-default);
+  background:    var(--background-default);
 }
 ```
 
@@ -196,7 +165,7 @@ export class TokensService {
   readonly type   = tokens.typography;
 }
 
-// componente.ts
+// card.component.ts
 constructor(public t: TokensService) {}
 // template: [style.padding]="t.space.sm"
 ```
@@ -238,7 +207,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
 本设计系统使用**两套专有字体族**：
 
-| 字体族 | 用途 | 建议 fallback |
+| 字体族 | 用途 | 建议回退字体 |
 |---|---|---|
 | `BancoDoBrasil Titulos` | 展示、标题 | `Georgia, serif` |
 | `BancoDoBrasil Textos`  | 标签、段落、说明文字 | `system-ui, -apple-system, sans-serif` |
@@ -258,9 +227,9 @@ document.documentElement.setAttribute('data-theme', 'dark');
 ## 🔁 更新 Token
 
 每当 Figma 更新时：
-1. 重新运行提取（本项目中使用 `/design-system` 命令）
-2. 替换 `design-tokens.json` 与 `tokens-flat.json`
-3. 运行 `npx style-dictionary build`（如果使用 Style Dictionary）
+1. 从 Figma 重新导出，更新 `design-tokens.json` 与 `tokens-flat.json`
+2. 在 `design-tokens/` 下运行 `npm run build`（等价于 `npx style-dictionary build --config ./style-dictionary.config.js`）
+3. 确认 `dist/` 产物已更新，特别是 `dist/ts/tokens.js` 与两个主题 CSS
 4. 提交 + PR — CI 流水线会自动重新编译主题
 
 ---
@@ -281,6 +250,6 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
 ## 📎 来源
 
-- Figma：[Alpha - Guia de Estilos](https://www.figma.com/design/aFwjZ4z4swHMj7lhhttaVW/Alpha---Guia-de-Estilos)
+- Figma：[Alpha 样式指南](https://www.figma.com/design/aFwjZ4z4swHMj7lhhttaVW/Alpha---Guia-de-Estilos)
 - 格式：[W3C Design Tokens Community Group](https://design-tokens.github.io/community-group/format/)
 - 推荐工具：[Style Dictionary](https://amzn.github.io/style-dictionary)

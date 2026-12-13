@@ -1,7 +1,7 @@
 {
   "name": "@alpha/tokens",
   "version": "0.0.0",
-  "description": "Alpha design tokens — fonte W3C DTCG + outputs via Style Dictionary.",
+  "description": "Alpha 设计令牌 — W3C DTCG 源 + Style Dictionary 产物。",
   "type": "module",
   "main": "./dist/ts/tokens.js",
   "types": "./dist/ts/tokens.d.ts",

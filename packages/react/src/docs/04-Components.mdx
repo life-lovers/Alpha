@@ -1,0 +1,79 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="文档/组件总览" />
+
+# 组件总览
+
+组件名以 `packages/react/src/index.ts` 的导出为准，共 **23 个**，全部 `forwardRef`、语义令牌驱动、全中文文档、支持 Light / Dark 主题，从 `@alpha/react` 统一导出。每个组件目录含 `X.tsx`、`X.module.css`、`X.stories.tsx` 三件套，Storybook 侧边栏归类在「组件」下。
+
+## 基础
+
+| 组件 | 用途 | 关键 props |
+|---|---|---|
+| `Button` | 触发操作；6 种层级 × 3 种尺寸，胶囊形状 | `variant`（`primary` / `secondary` / `tertiary` / `critical-primary` / `critical-secondary` / `critical-tertiary`，默认 `primary`）、`size`（`sm` / `md` / `lg`，默认 `md`）、`fullWidth`、`iconLeft`、`iconRight`、`disabled` |
+| `Input` | 单行文本输入，含标签、帮助文字与错误态 | `variant`（`default` / `filled`）、`size`（`sm` / `md` / `lg`）、`label`、`helperText`、`error`、`fullWidth`、`iconLeft`、`iconRight` |
+| `Card` | 内容容器，可带页眉页脚，支持可交互 | `variant`（`elevated` / `outlined` / `filled`，默认 `outlined`）、`padding`（`none` / `sm` / `md` / `lg`）、`interactive`、`header`、`footer` |
+| `Badge` | 状态 / 分类标记，可带圆点或图标 | `variant`（`neutral` / `primary` / `success` / `warning` / `critical` / `info`，默认 `neutral`）、`dot`、`icon`；另导出 `getBadgeVariantLabel` |
+
+## 表单
+
+| 组件 | 用途 | 关键 props |
+|---|---|---|
+| `Select` | 原生 `<select>` 下拉选择 | `options`（必填，元素为 `{ value, label, disabled }`）、`placeholder`、`variant`（`default` / `filled`）、`size`、`label`、`helperText`、`error`、`fullWidth`、`iconLeft` |
+| `Checkbox` | 复选框 | `label`、`helperText`、`error`；继承原生 input 属性（`Omit` 掉 `type` / `size`） |
+| `Radio` | 单选按钮 | `label`、`helperText`、`error`；继承原生 input 属性（`Omit` 掉 `type` / `size`） |
+| `Switch` | 开关（原生 checkbox + `role="switch"`） | `checked`、`defaultChecked`、`onChange`、`label`、`helperText`、`size`（`sm` / `md`）、`disabled` |
+| `Slider` | 原生 `<input type="range">` 数值滑块 | `variant`（`primary` / `success` / `warning` / `critical`）、`size`、`label`、`showValue`、`unit`，以及原生 `min` / `max` / `step` / `value` |
+
+## 数据展示
+
+| 组件 | 用途 | 关键 props |
+|---|---|---|
+| `Table` | 表格，支持列自定义渲染 | `columns`（必填，元素为 `{ key, title, align, width, render }`）、`data`（必填）、`size`（`sm` / `md` / `lg`）、`striped`、`bordered`、`hoverable`、`emptyText`、`rowKey` |
+| `Pagination` | 分页，首尾页常驻 + 省略号折叠 | `page`、`total`、`onChange`（必填）、`pageSize`、`siblings`、`showTotal`、`disabled`、`locale`（`prev` / `next` / `total`） |
+| `Breadcrumb` | 面包屑导航，末项为当前页 | `items`（必填，元素为 `{ label, href, onClick }`）、`separator`、`maxItems` |
+
+## 反馈
+
+| 组件 | 用途 | 关键 props |
+|---|---|---|
+| `Alert` | 页内提示，`role="alert"`，可关闭 | `variant`（`info` / `success` / `warning` / `critical`，默认 `info`）、`title`、`icon`、`dismissible`、`onDismiss` |
+| `Progress` | 进度条，`role="progressbar"` | `value`、`max`、`variant`（`primary` / `success` / `warning` / `critical`）、`size`、`label`、`showValue` |
+| `Toast` | 轻通知，按变体选择播报等级 | `variant`（`info` / `success` / `warning` / `critical`）、`title`、`icon`、`dismissible`、`onDismiss`、`action` |
+
+## 展示
+
+| 组件 | 用途 | 关键 props |
+|---|---|---|
+| `Avatar` | 头像，支持图片、姓名首字母与在线状态点 | `src`、`alt`、`name`、`size`（`xs` / `sm` / `md` / `lg` / `xl`）、`status`（`online` / `offline` / `busy` / `away`）、`shape`（`circle` / `square`） |
+| `Divider` | 水平 / 垂直分割线，可带标签 | `orientation`（`horizontal` / `vertical`）、`label`、`spacing`（`sm` / `md` / `lg`）、`dashed` |
+| `Skeleton` | 加载占位骨架 | `variant`（`text` / `rect` / `circle`，默认 `text`）、`width`、`height`、`lines`、`animated`、`circleSize` |
+
+## 交互 / 浮层
+
+| 组件 | 用途 | 关键 props |
+|---|---|---|
+| `Modal` | 模态对话框，遮罩点击与 `Escape` 关闭 | `open`、`onClose`（必填）、`title`、`children`（必填）、`footer`、`size`（`sm` / `md` / `lg`） |
+| `Tabs` | 标签页，左右箭头循环切换 | `items`（必填，元素为 `{ key, label, content, disabled }`）、`value`、`defaultValue`、`onChange`、`variant`（`line` / `pill`） |
+| `Tooltip` | 悬停 / 聚焦时显示说明气泡 | `content`、`children`（必填）、`placement`（`top` / `bottom` / `left` / `right`，默认 `top`）、`disabled`、`delay`（默认 200） |
+| `Popover` | 点击触发的浮层，支持受控 / 非受控 | `trigger`、`content`（必填）、`open`、`defaultOpen`、`onOpenChange`、`placement`（默认 `bottom`） |
+
+## 加载
+
+| 组件 | 用途 | 关键 props |
+|---|---|---|
+| `Spinner` | 加载指示器，`role="status"` | `size`（`sm` / `md` / `lg`）、`variant`（`primary` / `neutral`）、`label`（默认「加载中」） |
+
+## 通用 API 约定
+
+| 约定 | 说明 |
+|---|---|
+| `forwardRef` | 23 个组件全部使用 `forwardRef`，ref 指向真实 DOM 节点：按钮 → `HTMLButtonElement`；Input / Checkbox / Radio / Switch / Slider → `HTMLInputElement`；Select → `HTMLSelectElement`；Table → `HTMLTableElement`；Breadcrumb / Pagination → `HTMLElement`；Badge / Avatar / Spinner / Tooltip → `HTMLSpanElement`；其余多为 `HTMLDivElement`。`Table` 使用泛型 `forwardRef` 断言以保留调用侧泛型推断 |
+| `className` | 统一用 `[styles.xxx, className].filter(Boolean).join(' ')` 拼接，外部 `className` 追加在组件类之后，可安全覆盖样式 |
+| `...rest` | Props 继承对应的原生 `HTMLAttributes` 并透传；与组件自定义 API 冲突时先 `Omit` 再声明，例如 `size`（Input / Select / Slider / Checkbox / Radio / Switch）、`content`（Tooltip / Popover）、`title` / `role` / `aria-modal`（Modal）、`aria-valuenow` 等（Progress）、`children` / `defaultValue` / `onChange`（Tabs）、`onChange`（Pagination）、`children`（Table） |
+| 受控 / 非受控 | `Tabs`：`value` / `defaultValue` + `onChange`；`Popover`：`open` / `defaultOpen` + `onOpenChange`（显式传 `open` 即受控）；`Switch`：`checked` / `defaultChecked` + `onChange`；`Modal`（`open` + `onClose`）与 `Pagination`（`page` + `onChange`）为完全受控；其余表单走原生 `value` / `defaultValue` + `onChange` |
+| `size` | 多数为 `sm` / `md` / `lg` 且默认 `md`；`Avatar` 为 `xs`–`xl`；`Switch` 仅 `sm` / `md`；`Card` 用 `padding`、`Divider` 用 `spacing` 表达密度，没有 `size` |
+| `variant` | 各组件枚举不同，不可混用：Button 6 种层级；Input / Select 为 `default` / `filled`；Card 为 `elevated` / `outlined` / `filled`；Badge 含 `neutral` / `primary` / `success` / `warning` / `critical` / `info`；Alert / Toast 为 `info` / `success` / `warning` / `critical`；Progress / Slider 为 `primary` / `success` / `warning` / `critical`；Tabs 为 `line` / `pill`；Skeleton 为 `text` / `rect` / `circle`；Spinner 为 `primary` / `neutral` |
+| 状态与样式 | `hover` / `pressed` / `focus` / `disabled` 由 CSS 伪类与语义令牌实现，不新增变体；类型（`*Props`、`*Variant`、`*Size` 等）与组件一同从包根导出 |
+
+需要逐组件的可交互示例、参数控件与实时主题切换，请在侧边栏「组件」下打开对应 story；每个 `X.stories.tsx` 均带 `tags: ['autodocs']`、中文 `description` 与变体矩阵。

@@ -31,22 +31,35 @@ jobs:
       - name: 严格按 lockfile 安装依赖
         run: npm ci
 
-      - name: 1/6 编译设计令牌
+      - name: 1/9 编译设计令牌
         run: npm run tokens
 
-      - name: 2/6 运行单元测试（23 文件 / 88 用例）
+      # 本轮修复了 @alpha/tokens 的 main 指向不存在文件的问题；
+      # 用一次极轻的真实 import 守住令牌包入口可消费性。
+      - name: 2/9 令牌包入口可消费性检查
+        run: node --input-type=module -e "await import('@alpha/tokens')"
+
+      - name: 3/9 运行单元测试（26 文件 / 143 用例）
         run: npm run test:run
 
-      - name: 3/6 TypeScript 类型检查
+      - name: 4/9 TypeScript 类型检查
         run: npx tsc --noEmit -p packages/react/tsconfig.json
 
-      - name: 4/6 构建 @alpha/react 组件库（js + d.ts + css）
+      - name: 5/9 构建 @alpha/react 组件库（js + d.ts + css）
         run: npm run build
 
-      - name: 5/6 包可消费性验证（导出 / 声明 / 样式）
+      - name: 6/9 包可消费性验证（导出 / 声明 / 样式）
         run: node scripts/verify-package.mjs
 
-      - name: 6/6 构建 Storybook 文档站（23 组件）
+      # 新增两个零依赖只读审计：防止组件硬编码色值、令牌与组件源码里的葡语残留，
+      # 以及组件结构规范（三件套 / 导出 / 测试 / 命名）回归，失败即阻断 CI。
+      - name: 7/9 设计令牌一致性审计
+        run: node scripts/verify-tokens.mjs
+
+      - name: 8/9 组件一致性审计
+        run: node scripts/verify-components.mjs
+
+      - name: 9/9 构建 Storybook 文档站（23 组件）
         run: npm run build-storybook
 
       - name: 校验产物存在

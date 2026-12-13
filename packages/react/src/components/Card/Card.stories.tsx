@@ -58,7 +58,7 @@ export const Interactive: Story = {
 
 const variants = ['outlined', 'elevated', 'filled'] as const;
 
-export const TodasAsVariantes: Story = {
+export const AllVariants: Story = {
   parameters: {
     layout: 'padded',
     docs: {

@@ -2,7 +2,7 @@
   "_meta": {
     "name": "Alpha - Banco do Brasil",
     "version": "1.0.0",
-    "description": "Design tokens planos (valores já resolvidos). Para consumo direto em React/Angular sem Style Dictionary.",
+    "description": "扁平设计令牌（取值已解析）。可在 React/Angular 中不经过 Style Dictionary 直接消费。",
     "source": "https://www.figma.com/design/aFwjZ4z4swHMj7lhhttaVW/Alpha---Guia-de-Estilos",
     "exportedAt": "2026-04-24"
   },

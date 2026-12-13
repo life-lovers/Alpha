@@ -4,7 +4,7 @@
  * 纯 CSS 驱动的文字提示：hover / focus-within 显示，无需 JS 定时器。
  * delay 通过内联的 CSS 变量 --tooltip-delay 传给 transition-delay，
  * 因此显示延迟仍可按毫秒配置，隐藏则立即生效。
- * 颜色只引用语义 token；阴影使用中性 rgba。
+ * 颜色只引用语义 token；投影使用 --elevation-shadow-tooltip 令牌。
  */
 
 .root {
@@ -37,7 +37,7 @@
   font-weight: var(--typography-font-weight-regular);
   line-height: var(--typography-line-height-16);
   letter-spacing: var(--typography-letter-spacing-tight);
-  box-shadow: 0 4px 12px rgba(9, 9, 11, 0.14);
+  box-shadow: var(--elevation-shadow-tooltip);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;

@@ -41,7 +41,7 @@ export const WithDot: Story = { args: { variant: 'success', dot: true, children:
 
 const variants = ['neutral', 'primary', 'success', 'warning', 'critical', 'info'] as const;
 
-export const TodasAsVariantes: Story = {
+export const AllVariants: Story = {
   parameters: {
     layout: 'padded',
     docs: { description: { story: '**6 种**语义变体。可在工具栏切换主题。' } }

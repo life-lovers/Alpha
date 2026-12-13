@@ -2,7 +2,7 @@
  * Modal — Alpha（奥法）设计系统
  *
  * 固定遮罩 + 居中面板。颜色只引用语义 token；
- * 遮罩本身使用中性半透明 rgba，其余位置不硬编码色值。
+ * 遮罩使用 --elevation-scrim 令牌，组件内不硬编码任何色值。
  */
 
 .overlay {
@@ -13,7 +13,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background-color: rgba(9, 9, 11, 0.56);
+  background-color: var(--elevation-scrim);
 }
 
 .panel {
@@ -29,6 +29,11 @@
   font-size: var(--typography-font-size-sm);
   line-height: var(--typography-line-height-24);
   overflow: hidden;
+}
+
+/* 面板仅在无可聚焦子元素时作为焦点兜底，程序化聚焦时不显示外框。 */
+.panel:focus {
+  outline: none;
 }
 
 .size-sm {

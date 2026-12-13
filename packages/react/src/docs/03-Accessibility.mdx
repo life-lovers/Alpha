@@ -1,0 +1,88 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="文档/无障碍" />
+
+# 无障碍
+
+组件库以「原生语义 + 必要 ARIA 补充 + 完整键盘路径 + 语义令牌焦点环」为约定：能使用原生控件的场景一律使用原生控件（`<button>`、`<select>`、`<input>`），在此基础上补齐角色、状态与标签关联。
+
+## 键盘交互矩阵
+
+| 组件 | 按键 / 操作 | 真实行为 |
+|---|---|---|
+| `Tabs` | `ArrowRight` / `ArrowLeft` | 在可用标签间**循环**切换，`preventDefault` 后调用 `selectTab` 并把焦点移到新标签；跳过 `disabled` 标签 |
+| `Tabs` | `Tab` | 漫游式 tabindex：只有选中项 `tabIndex=0`，其余为 `-1`；面板 `tabIndex=0` |
+| `Tabs` | `Enter` / `Space` | 由原生 `<button role="tab">` 触发点击选中 |
+| `Modal` | `Escape` | `document` 监听器与面板 `onKeyDown` 均处理关闭，面板内用 `stopPropagation` 避免重复触发 `onClose` |
+| `Modal` | 点击遮罩 | 仅当 `event.target === event.currentTarget` 时关闭，点击面板内部不关闭 |
+| `Modal` | `Tab` | 走浏览器默认焦点顺序；打开时锁定 `body` 滚动，关闭或卸载时恢复 |
+| `Popover` | `Enter` / `Space` | 触发层 `role="button"` 且 `tabIndex=0`；仅当事件目标就是包裹层自身时切换开合，避免与内部按钮的 click 冒泡重复开合 |
+| `Popover` | `Escape` / 点击外部 | `document` 上的 `keydown` 与 `pointerdown` 监听器关闭浮层 |
+| `Card`（`interactive`） | `Enter` / `Space` | `preventDefault` 后触发 `onClick`，并自动加 `tabIndex=0` 与 `role="button"` |
+| `Tooltip` | 聚焦 / 悬停 | 默认 `tabIndex=0` 保证纯文本触发也可键盘聚焦；`:focus-within` 显示气泡 |
+| `Select` | 原生 `<select>` 键盘操作 | `label` 经 `htmlFor` 关联，选项支持 `disabled` |
+| `Switch` | 原生 `<input type="checkbox">` 键盘操作 | `role="switch"`，视觉隐藏但保持可聚焦与读屏可见 |
+| `Slider` | 原生 `<input type="range">` 键盘操作 | 保留原生 `aria-valuenow`，另补 `aria-valuetext` 带单位读法 |
+| `Checkbox` / `Radio` / `Input` | 原生控件键盘操作 | 视觉隐藏的装饰框 `aria-hidden`，真实 input 可聚焦 |
+| `Pagination` / `Breadcrumb` | `Tab` / `Enter` | 复用 `Button` 或原生 `<a>`，当前项标记 `aria-current="page"` |
+
+> 边界说明：`Modal` 声明了 `aria-modal="true"`，但当前实现**没有**焦点陷阱、打开时自动聚焦与关闭后焦点归还；若业务需要完整对话框焦点闭环，需在集成层自行补充。
+
+## ARIA 约定
+
+| 约定 | 组件 | 具体实现 |
+|---|---|---|
+| 标签页语义 | `Tabs` | `role="tablist"` + `aria-label="标签页"` + `aria-orientation="horizontal"`；`role="tab"` 带 `aria-selected`、`aria-controls`；面板 `role="tabpanel"` + `aria-labelledby` + `hidden` |
+| 对话框语义 | `Modal` | `role="dialog"`、`aria-modal="true"`，有 `title` 用 `aria-labelledby`，无 `title` 回退 `aria-label="对话框"`；关闭按钮 `aria-label="关闭对话框"` |
+| 浮层语义 | `Popover` | 触发层 `aria-haspopup="dialog"`、`aria-expanded`、`aria-controls`；面板 `role="dialog"` |
+| 说明气泡 | `Tooltip` | `useId` 生成 id，根元素 `aria-describedby` 关联 `role="tooltip"` 气泡；`disabled` 时两者都不渲染 |
+| 表单关联 | `Input`、`Select`、`Checkbox`、`Radio`、`Switch` | `useId` 生成稳定 id，`<label htmlFor>` 关联，`helperText` 经 `aria-describedby` 关联，`error` 时设置 `aria-invalid` |
+| 数值语义 | `Progress`、`Slider` | `Progress` 为 `role="progressbar"` + `aria-valuenow` / `aria-valuemin` / `aria-valuemax` / `aria-labelledby`；`Slider` 补 `aria-valuetext` |
+| 实时播报 | `Alert`、`Toast`、`Spinner` | `Alert` 为 `role="alert"`；`Toast` 的 `info` / `success` 用 `role="status"` + `aria-live="polite"`，`warning` / `critical` 用 `role="alert"` + `aria-live="assertive"`；`Spinner` 用 `role="status"` + `aria-label`（默认「加载中」） |
+| 导航语义 | `Breadcrumb`、`Pagination`、`Divider` | `Breadcrumb` 为 `<nav aria-label="面包屑">` + `<ol>`，末项 `aria-current="page"`，分隔符 `aria-hidden`；`Pagination` 为 `role="navigation"` + `aria-label="分页"`，页码 `aria-label="第 N 页"`；`Divider` 为 `role="separator"` + `aria-orientation` |
+| 装饰隐藏 | `Avatar`、`Badge`、`Skeleton`、`各内联 SVG` | 图标与占位元素 `aria-hidden="true"`；`Avatar` 用 `role="img"` + `aria-label`（含状态中文标签）；`Skeleton` 建议外层加 `aria-busy="true"` |
+
+## 焦点管理
+
+- 统一 `:focus-visible` 双环：内层 `0 0 0 2px var(--container-neutral-base-default)`，外层 `0 0 0 4px var(--border-accent)`；错误态改用 `var(--border-critical)`。应用于 Button、Input、Select、Checkbox、Radio、Switch、Slider、Card、Tabs、Tooltip、Popover、Alert / Toast 关闭按钮、Breadcrumb 链接、Modal 关闭按钮等。
+- 焦点环使用语义令牌，随 `data-theme` 在 light / dark 自动换值；不使用硬编码色值。
+- `Tabs` 用 `tabRefs` 与 `rovingIndex` 实现漫游焦点；`Popover` 与 `Tooltip` 显式给出 `tabIndex=0`，`Card` 仅在 `interactive` 时给 `tabIndex=0`。
+- 表单一律保留真实可聚焦的原生 input，只把装饰层视觉隐藏并 `aria-hidden`。
+
+## 对比度与减少动态效果
+
+- 文本 / 图标 / 边框 / 背景由语义令牌成对提供（`--text-*` 对应 `--background-*`），light 与 dark 各有一套，避免跨主题混用导致对比度失效；焦点环外层强调色同样来自语义令牌。
+- 测试套件当前覆盖角色、状态属性与键盘行为，**不包含**自动对比度计算；发布前应在两个主题下用对比度工具或人工核对关键文本与焦点环。
+- `Spinner.module.css` 与 `Skeleton.module.css` 均包含 `@media (prefers-reduced-motion: reduce)`：Spinner 停止旋转仅保留静态圆环，Skeleton 停止 pulse 动画；`Skeleton` 也可用 `animated={false}` 主动关闭动画。
+- `Tooltip` 的 `delay` 不用 JS 定时器，而是注入 `--tooltip-delay` 交给 CSS `transition-delay`，避免定时器竞态。
+
+## 在 Vitest 中验证
+
+测试基础设施（`vitest.config.ts`）：`environment: 'jsdom'`、`setupFiles: ['./src/test/setup.ts']`（注册 `@testing-library/jest-dom/vitest` 匹配器并 `cleanup`）、`globals: true`、`fileParallelism: false` 与单 worker 串行，缓存重定向到项目内以规避临时目录 EPERM 问题。
+
+常用验证手法：
+
+```tsx
+import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
+// 1. 用可访问角色与名称查询，并断言 ARIA 状态
+expect(screen.getByRole('tablist')).toBeInTheDocument();
+expect(screen.getByRole('tab', { name: '标签二' })).toHaveAttribute('aria-selected', 'true');
+expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '40');
+expect(screen.getByLabelText('邮箱')).toHaveAttribute('aria-invalid', 'true');
+expect(screen.getByRole('switch', { name: '开启通知' })).toBeChecked();
+
+// 2. 键盘事件：document 上的监听器直接派发更稳定
+const user = userEvent.setup();
+await user.click(screen.getByRole('button', { name: '打开菜单' }));
+fireEvent.keyDown(document, { key: 'Escape' });
+fireEvent.keyDown(screen.getByRole('button', { name: '键盘卡片' }), { key: 'Enter' });
+
+// 3. 标签关联与播报等级
+expect(screen.getByRole('status')).toHaveAttribute('aria-live', 'polite');
+```
+
+已有覆盖示例：`Tabs.test.tsx`（tablist / `aria-selected` / 受控 value / disabled）、`Modal.test.tsx`（Escape、遮罩点击）、`Popover.test.tsx`（`aria-expanded`、Escape）、`Progress.test.tsx` / `Slider.test.tsx`（数值语义）、`Toast.test.tsx`（`aria-live`）、`Tooltip.test.tsx`（`aria-describedby` 关联）、`Breadcrumb.test.tsx` / `Pagination.test.tsx`（`aria-current`、`aria-hidden`）。
+
+运行方式：`npm run test`（watch）或 `npm run test:run`（单次运行，CI 使用）；当前共 26 个测试文件、143 个用例，其中 `src/__tests__/a11y/` 下 3 个文件、42 个用例专测键盘交互、ARIA 契约与受控 / 非受控行为。

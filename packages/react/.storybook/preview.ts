@@ -1,7 +1,7 @@
 import type { Preview } from '@storybook/react';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
 
-// Tokens Alpha — base (primitives + spacing + typography) e os dois temas
+// 引入基础令牌与明暗两套主题
 import '@alpha/tokens/css/base.css';
 import '@alpha/tokens/css/theme-light.css';
 import '@alpha/tokens/css/theme-dark.css';
