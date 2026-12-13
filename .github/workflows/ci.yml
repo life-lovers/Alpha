@@ -31,16 +31,22 @@ jobs:
       - name: 严格按 lockfile 安装依赖
         run: npm ci
 
-      - name: 1/4 编译设计令牌
+      - name: 1/6 编译设计令牌
         run: npm run tokens
 
-      - name: 2/4 运行单元测试（23 文件 / 88 用例）
+      - name: 2/6 运行单元测试（23 文件 / 88 用例）
         run: npm run test:run
 
-      - name: 3/4 TypeScript 类型检查
+      - name: 3/6 TypeScript 类型检查
         run: npx tsc --noEmit -p packages/react/tsconfig.json
 
-      - name: 4/4 构建 Storybook 文档站（23 组件）
+      - name: 4/6 构建 @alpha/react 组件库（js + d.ts + css）
+        run: npm run build
+
+      - name: 5/6 包可消费性验证（导出 / 声明 / 样式）
+        run: node scripts/verify-package.mjs
+
+      - name: 6/6 构建 Storybook 文档站（23 组件）
         run: npm run build-storybook
 
       - name: 校验产物存在

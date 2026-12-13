@@ -10,13 +10,16 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
   },
+  "sideEffects": ["**/*.css"],
   "files": ["dist", "src"],
   "scripts": {
     "dev": "vite",
     "prebuild": "npm --prefix ../../design-tokens run build",
-    "build": "tsc -p tsconfig.build.json && vite build",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && vite build",
     "storybook": "storybook dev -p 6006",
     "prebuild-storybook": "npm --prefix ../../design-tokens run build",
     "build-storybook": "storybook build -o storybook-static",

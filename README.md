@@ -57,7 +57,8 @@ Figma 组件         ──────────────────► p
 npm install              # 安装所有依赖（workspaces，Node >= 20）
 npm run tokens           # 编译生成 tokens 的 dist/
 npm run storybook        # 启动 Storybook：http://localhost:6006
-npm run build            # 编译 tokens + 构建 React 库
+npm run build            # 编译 tokens + 构建 React 库（dist/index.js + index.d.ts + style.css）
+node scripts/verify-package.mjs   # 校验包产物：声明 / 运行时导出 / 类型断链 / 样式
 npm run build-storybook  # 构建静态文档站到 packages/react/storybook-static/
 ```
 
@@ -93,7 +94,8 @@ npm run test:run         # 单次运行（CI 使用）
 2. 编译设计令牌
 3. 运行 88 个单元测试
 4. TypeScript 类型检查（`--noEmit`）
-5. 构建 Storybook 并校验产物
+5. 构建 `@alpha/react` 组件库并用 `verify-package.mjs` 校验包可消费性
+6. 构建 Storybook 并校验产物
 
 ## 部署
 

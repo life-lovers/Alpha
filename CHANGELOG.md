@@ -1,0 +1,106 @@
+# 变更日志 / Changelog
+
+**Alpha（奥法）设计系统** 的显著变更记录。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 结构：版本号 + 日期 + `新增` / `修复` / `变更` 分类。
+
+> **状态声明（务必先读）**：截至 `2026-12-13`，根 `package.json` 与 `packages/react/package.json` 的 `version` 均为 `0.0.0`；仓库中**没有任何历史发布记录**，也**未执行过 `npm publish`**。下方 `[0.1.0]` 是「首个可用版本」的**候选内容快照**（建议版本号 + 本日日期），并非已发布版本；正式发布前须由维护者确认升版并取得 `@alpha` scope 权限，详见 [`docs/PUBLISHING.md`](docs/PUBLISHING.md)。
+
+## [Unreleased]
+
+- 暂无额外待发布条目；当前全部变更归集于下方 `[0.1.0]` 候选快照。
+
+## [0.1.0] - 2026-12-13（未发布 / Unreleased）
+
+### 演进阶段一览
+
+| # | 阶段 | 事实要点 | 主要依据 |
+|---|---|---|---|
+| 1 | 派生与改名 | 从 `fabiocjardim/unids`（巴西银行 Banco do Brasil 的 uniDS 设计系统）派生，全局改名 **Alpha**、中文名 **奥法**，以独立品牌运作 | `README.md` |
+| 2 | 全库汉化 | 原葡语（pt-BR）内容 → 中文：组件文档、Storybook 归类、组件内 `aria-label` / 分页文案、注释与说明 | `README.md`、`src/index.ts`、各 `*.tsx` |
+| 3 | 组件扩容 | 从 **1 个 Button** 扩到 **23 个组件**，7 个分类，统一由 `@alpha/react` 导出 | `README.md`、`packages/react/src/index.ts` |
+| 4 | 测试体系 | Vitest + Testing Library + jsdom，**23 个测试文件 / 88 个用例**全部通过 | `README.md`、`packages/react/vitest.config.ts` |
+| 5 | CI 与部署 | GitHub Actions `.github/workflows/ci.yml`、`vercel.json`、`.vercelignore` 配置齐备 | 对应配置文件 |
+| 6 | 包可消费性 | `npm run build` 产物链路 + `scripts/verify-package.mjs` 只读校验脚本 | `packages/react/package.json`、`scripts/verify-package.mjs` |
+
+### 新增
+
+#### 品牌与流水线
+
+| 项目 | 内容 |
+|---|---|
+| 命名 | `alpha`（根，`displayName: "Alpha（奥法）"`）、`@alpha/tokens`、`@alpha/react` |
+| 令牌流水线 | `design-tokens/design-tokens.json`（W3C DTCG 源）→ Style Dictionary → `dist/css/`、`dist/scss/`、`dist/ts/`、`dist/json/` |
+| 主题 CSS | `base.css`（`:root`，非主题 token）、`theme-light.css`（`:root, [data-theme="light"]`）、`theme-dark.css`（`[data-theme="dark"]`）；语义前缀 `semantic-light-` / `semantic-dark-` 被剥离 |
+| 令牌消费规则 | 组件只消费语义变量 `var(--button-primary-default)`，绝不直接消费原始色值 |
+| 工程骨架 | npm workspaces `["design-tokens", "packages/*"]`，根 `engines.node >= 20`；`type: module`（`@alpha/react`） |
+| 文档站 | Storybook 8（`@storybook/react-vite` + `addon-essentials` + `addon-themes`），`stories` 收集 `../src/**/*.stories.@(ts|tsx)`，侧边栏统一归入「组件」 |
+
+#### 组件库（23 个，按分类）
+
+| 分类 | 数量 | 组件 |
+|---|---|---|
+| 基础 | 4 | Button、Input、Card、Badge |
+| 表单 | 5 | Select、Checkbox、Radio、Switch、Slider |
+| 数据展示 | 3 | Table、Pagination、Breadcrumb |
+| 反馈 | 3 | Alert、Progress、Toast |
+| 展示 | 3 | Avatar、Divider、Skeleton |
+| 交互 / 浮层 | 4 | Modal、Tabs、Tooltip、Popover |
+| 加载 | 1 | Spinner |
+| **合计** | **23** | 每个组件含 `X.tsx`、`X.module.css`、`X.stories.tsx` 三件套 |
+
+组件共性：`forwardRef`、语义 token 驱动（零硬编码色值）、全中文文档、支持 Light/Dark，`src/index.ts` 统一导出组件值与对应 `export type`。
+
+#### 测试体系（Vitest）
+
+| 项目 | 配置 / 命令 |
+|---|---|
+| 运行 | `npm run test`（watch）、`npm run test:run`（单次，CI 使用）；workspace 内为 `vitest` / `vitest run` |
+| 环境 | `jsdom` + `globals: true` + `setupFiles: ['./src/test/setup.ts']`（jest-dom 匹配器） |
+| 覆盖 | 渲染、交互、可访问性（role / aria / 键盘）；`src/__tests__/` 下 23 文件 / 88 用例 |
+| 规模 | `23 个测试文件，88 个用例全部通过` |
+
+#### CI 与部署配置
+
+| 项目 | 配置 |
+|---|---|
+| 触发 | `.github/workflows/ci.yml`：push / PR 到 `main`；`concurrency` 取消同分支旧任务；`permissions: contents: read` |
+| 环境 | `ubuntu-latest` + `actions/setup-node@v4`（Node `22`，`cache: npm`）+ `npm ci` |
+| 校验 | 4 个编号步骤（编译令牌 → 88 用例 → `tsc --noEmit` → `build-storybook`）+ 产物存在校验 |
+| 部署 | `vercel.json`：`buildCommand: npm run build-storybook`、`installCommand: npm ci`、`outputDirectory: packages/react/storybook-static`、`framework: null`、`cleanUrls: true`、字体长期缓存头 |
+| 忽略规则 | `.vercelignore`：排除 `node_modules`、`design-tokens/dist`、`**/storybook-static`、测试代码与本地 env |
+
+#### 发布侧基础设施
+
+| 项目 | 内容 |
+|---|---|
+| 构建脚本 | `npm run build` = `npm run tokens && npm run build --workspace @alpha/react`；包内 `build` = 清空 `dist` → `tsc -p tsconfig.build.json` → `vite build`（`emptyOutDir: false` 保留 `.d.ts`） |
+| 包声明 | `main` / `module` → `./dist/index.js`，`types` / `exports['.'].types` → `./dist/index.d.ts`，`exports['.'].default` → `./dist/index.js`；新增 `exports['./style.css']` → `./dist/style.css`、`exports['./package.json']`，`sideEffects: ["**/*.css"]`，`files: ["dist","src"]` |
+| 产物校验 | 新增 `scripts/verify-package.mjs`：纯 Node ESM、零第三方依赖、全程只读，校验声明指向、核心产物、运行时导出、`index.d.ts` 相对路径完整性与样式子路径；12 项检查，退出码 0/1；已接入 `ci.yml` 第 5/6 步 |
+
+### 修复
+
+| # | 问题 | 修复结果与依据 |
+|---|---|---|
+| 1 | **Input 的 `size` 类型冲突**：原生 `<input>` 的 `size` 为 `number`，与组件 `'sm' \| 'md' \| 'lg'` 语义冲突 | `InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'>`，再声明 `size?: InputSize` — `packages/react/src/components/Input/Input.tsx:5-11` |
+| 2 | **Pagination 错误导入路径** | 改为 `import { Button } from '../Button/Button'`（相对组件目录）— `packages/react/src/components/Pagination/Pagination.tsx:3` |
+| 3 | **Pagination 非法 `HTMLNavElement` 类型** | 改用 `HTMLAttributes<HTMLElement>` 并 `Omit<..., 'onChange'>` 解决分页回调与原生 `onChange` 冲突；`forwardRef<HTMLElement, PaginationProps>`，渲染 `<nav>` — `Pagination.tsx:13,49,80` |
+| 4 | **Vitest 沙箱 EPERM**：`vite-node` 写系统 TEMP/TMP 触发权限错误、worker 崩溃、测试文件漏收集 | 配置加载最早期将 `TEMP`/`TMP`/`TMPDIR` 重定向到项目内 `node_modules/.vitest-tmp`，`cacheDir: './node_modules/.vitest-cache'`，单 worker 串行（`fileParallelism: false`、`maxWorkers/minWorkers: 1`）— `packages/react/vitest.config.ts:5-26`、`README.md:75-76` |
+| 5 | **`vite build` 清空 `d.ts`**：输出目录被清空导致 `tsc` 生成的类型声明丢失，`types` 声明指向不存在的文件 | `vite.config.ts` 设 `emptyOutDir: false` 保留声明；`build` 脚本先清空 `dist` 再串行 `tsc`→`vite`；`tsconfig.build.json` 排除 `src/test`/`src/__tests__`；`dist/index.d.ts` 存在性与相对引用断链纳入 `scripts/verify-package.mjs` 检查。实测产物含 `index.js`/`index.d.ts`/`style.css`、24 个 d.ts、零测试声明残留 — `packages/react/vite.config.ts`、`packages/react/package.json`、`packages/react/tsconfig.build.json` |
+| 6 | **`.vercelignore` 误排除 stories**：stories 是 Storybook 的构建源，排除后文档站缺页 | 现仅排除 `**/__tests__`、`**/*.test.tsx`、`packages/react/src/test`，并在注释中明确「`stories.tsx` 是 Storybook 的构建源，不能排除」— `.vercelignore:13-16` |
+
+### 变更
+
+| 项目 | 变更前 | 变更后 |
+|---|---|---|
+| 命名空间 | uniDS / 上游命名 | `@alpha/tokens`、`@alpha/react`、根包 `alpha` |
+| 语言 | 葡语（pt-BR）文档与文案 | 全库汉化（中文文档、Storybook 归类、`aria-label`、分页文案） |
+| 组件规模 | 1 个 Button | 23 个组件 / 7 分类，统一 `src/index.ts` 导出 |
+| 主题机制 | 语义 token 双份 API | 编译为 `base.css` + `theme-light.css` + `theme-dark.css`，通过 `<html data-theme="light\|dark">` 切换；Storybook 用 `withThemeByDataAttribute` 提供切换器 |
+| 根脚本 | — | `tokens`、`storybook`、`build-storybook`、`build`、`test`、`test:run`（根 `private: true`） |
+| Node 要求 | — | 根 `engines.node >= 20`，CI 固定 Node `22` |
+| peer 依赖 | — | `react >= 18`、`react-dom >= 18`；`dependencies: { "@alpha/tokens": "*" }` |
+
+> **未变更 / 明确边界**：`@alpha/react` 与根包 `version` 仍为 `0.0.0`；`@alpha/react` 未设置 `private` 字段（根包 `private: true`）；**尚未登录 npm、未取得 `@alpha` scope 权限、未升版、未执行任何发布**；Vercel 实际部署仍需在网页导入仓库。以上均为待发布前的确认项，不构成已发布能力。
+
+---
+
+**口诀：Token 定语义、组件只消费；先测后建、验包绿灯才发布。**
