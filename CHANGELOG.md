@@ -81,6 +81,14 @@
 | 覆盖率 | 全库 lines/statements **96.18% → 96.38%**、branches **88.43% → 89.45%**（分母 346 → 351）、functions 94.23% 持平；四项阈值（85 / 85 / 85 / 75）不变 |
 | 文档 | 测试规模口径全库同步 **28 文件 / 199 → 206 用例**（README、ROADMAP、PUBLISHING、DEPLOYMENT、vitest 配置注释、2 篇 MDX、`ci.yml` 步骤名）；ROADMAP 覆盖率数字与进展段同步（任务状态仍 ✅ 已完成、未变化）；历史沿革条目保留原值不改 |
 
+### 新增（2026-12-14 · 自动化小步增量第 6 轮）
+
+| 分类 | 内容 |
+|---|---|
+| 测试 | 补齐 `Input` 分支用例 7 个：`iconLeft` / `iconRight` 装饰渲染与 `aria-hidden` 契约、`helperText` 与 `aria-describedby` 关联、`variant` / `size` / `fullWidth` / `className` / `disabled`、自定义 `id` 与 `useId` 生成、`forwardRef` 与 `rest` 透传、无 `helperText` 时 `aria-describedby` 兜底、无 `label` 时 `aria-label` 可访问名；`Input.tsx` 由 90.76% lines / 53.33% branches 提升至 **100% 全覆盖** |
+| 覆盖率 | 全库 lines/statements **96.38% → 96.76%**、branches **89.45% → 91.47%**（分母 351 → 352）、functions 94.23% 持平；四项阈值（85 / 85 / 85 / 75）不变 |
+| 文档 | 测试规模口径全库同步 **28 文件 / 206 → 213 用例**（README、ROADMAP、PUBLISHING、DEPLOYMENT、vitest 配置注释、2 篇 MDX、`ci.yml` 步骤名）；ROADMAP 覆盖率数字与进展段同步（任务状态仍 ✅ 已完成、未变化）；历史沿革条目保留原值不改 |
+
 > 以上仅为 `[Unreleased]` 段的细化条目，下方 `[0.1.0]` 候选快照及其演进阶段、修复记录等历史沿革内容保持不变。
 
 ## [0.1.0] - 2026-12-13（未发布 / Unreleased）

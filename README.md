@@ -26,7 +26,7 @@ Figma 组件         ──────────────────► p
 ├── packages/
 │   └── react/             @alpha/react — 组件 + Storybook + 单元测试
 │       ├── src/components/   23 个组件
-│       ├── src/__tests__/    28 个测试文件 / 206 用例
+│       ├── src/__tests__/    28 个测试文件 / 213 用例
 │       ├── src/test/         Vitest 初始化
 │       └── .storybook/
 │
@@ -72,7 +72,7 @@ npm run test             # watch 模式
 npm run test:run         # 单次运行（CI 使用）
 ```
 
-当前状态：**28 个测试文件，206 个用例全部通过**。
+当前状态：**28 个测试文件，213 个用例全部通过**。
 
 > 说明：受运行环境限制，Vitest 配置将转译缓存重定向到项目内并采用单 worker 串行，
 > 以规避系统临时目录权限（EPERM）问题；CI 环境同样适用。
@@ -95,7 +95,7 @@ CI 校验链（见 `.github/workflows/ci.yml`）在每次 push / PR 到 `main` �
 |---|---|
 | 依赖 | `npm ci` 严格按 lockfile 安装 |
 | 令牌 | 编译设计令牌 |
-| 测试 | 运行单元测试（206 个用例） |
+| 测试 | 运行单元测试（213 个用例） |
 | 类型 | TypeScript 类型检查（`--noEmit`） |
 | 构建与验包 | 构建 `@alpha/react` 组件库并用 `verify-package.mjs` 校验包可消费性 |
 | 文档站 | 构建 Storybook 并校验产物 |
